@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI Internet Sales Kit for Car Dealers | Universal Ventures</title>
+<meta name="description" content="Never lose a customer lead again. A one-time download that gives your internet sales team an AI assistant for lead replies, CRM follow-up and auction buying.">
+<link rel="icon" type="image/png" href="logo.png">
+<meta property="og:title" content="AI Internet Sales Kit for Car Dealers">
+<meta property="og:description" content="Never lose a customer lead again.">
+<meta property="og:image" content="https://universalventuresllc.com/cover.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, but for working dealers: confident, plain, no hype
+   IDEA the dealership itself: a lead log on the desk and window stickers on the lot
+   PICTURE a live lead timeline: lead lands at 9:47 pm, draft ready 9:49, follow-ups through day 30, appointment set
+   COLOUR white ground, ink #0d0f12, signal green #1fb86b for "answered", black bands
+   TYPE Archivo 800 display + Inter text
+   LAYOUT hero: headline left, timeline right; phone stacks headline, timeline, button */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f12);--ink:light-dark(#0d0f12,#f2f4f6);--mute:light-dark(#5a6470,#9aa5b0);--line:light-dark(#e1e5ea,#262c33);--soft:light-dark(#f4f6f8,#161a1f);--go:#1fb86b;--goink:#04210f;--band:#0d0f12;--bandink:#f2f4f6}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Archivo,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,6vw,68px);font-weight:900}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin-bottom:14px}
+h3{font-size:21px;font-weight:800;margin-bottom:6px}
+p{margin:0 0 14px}
+a{color:inherit}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line)}
+.logo{font:900 18px Archivo,sans-serif;letter-spacing:-.01em;text-decoration:none}
+.logo b{color:var(--go)}
+.navlinks{display:flex;gap:22px;align-items:center;font-weight:600;font-size:15px}
+.navlinks a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:8px;background:var(--go);color:var(--goink);font:800 17px Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.07)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.sm{min-height:40px;padding:0 16px;font-size:15px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.sub{font-size:19px;color:var(--mute);max-width:34em;margin:18px 0 26px}
+.trust{font-size:14px;color:var(--mute);margin-top:14px}
+.log{background:var(--band);color:var(--bandink);border-radius:14px;padding:22px 22px 10px;box-shadow:0 1px 0 #ffffff10 inset}
+.loghead{display:flex;justify-content:space-between;font-size:13px;color:#9aa5b0;border-bottom:1px solid #262c33;padding-bottom:12px;margin-bottom:6px}
+.ev{display:grid;grid-template-columns:76px 18px minmax(0,1fr);gap:12px;padding:11px 0;align-items:start}
+.t{font:700 14px Archivo,sans-serif;color:#9aa5b0;white-space:nowrap;padding-top:1px}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid #4a545e;margin-top:4px;position:relative}
+.ev:not(:last-child) .dot::after{content:"";position:absolute;left:4px;top:14px;width:2px;height:40px;background:#262c33}
+.ev.on .dot{background:var(--go);border-color:var(--go)}
+.ev.win .dot{background:#fff;border-color:#fff}
+.ev b{display:block;font-weight:600;font-size:15px}
+.ev span{display:block;font-size:14px;color:#9aa5b0}
+.ev.win b{font:800 17px Archivo,sans-serif;color:var(--go)}
+.ev{opacity:1;transition:opacity .4s}
+.ev.wait{opacity:.25}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.prob{border-top:4px solid var(--ink);padding-top:18px}
+.prob .big{font:900 clamp(34px,4vw,48px) Archivo,sans-serif;letter-spacing:-.02em;color:var(--go);line-height:1;margin-bottom:8px}
+.dark{background:var(--band);color:var(--bandink)}
+.dark .mute{color:#9aa5b0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
+.st{border-top:2px solid #39424c;padding-top:16px}
+.st .n{font:900 42px Archivo,sans-serif;color:var(--go);line-height:1;margin-bottom:10px}
+.st p{color:#b8c1ca;font-size:15px}
+.inside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.inside div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:20px}
+.inside p{color:var(--mute);font-size:15px;margin:0}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px;align-items:stretch}
+.sticker{border:2px solid var(--ink);border-radius:6px;padding:0;display:flex;flex-direction:column;background:var(--bg)}
+.sticker.best{border-width:3px;box-shadow:8px 8px 0 var(--go)}
+.stk{background:var(--ink);color:var(--bg);padding:10px 18px;font:800 14px Archivo,sans-serif;display:flex;justify-content:space-between}
+.stbody{padding:20px 18px;display:flex;flex-direction:column;flex:1}
+.price{font:900 46px Archivo,sans-serif;letter-spacing:-.02em;line-height:1}
+.price small{font-size:16px;font-weight:600;color:var(--mute);margin-left:6px}
+.sticker ul{list-style:none;padding:0;margin:18px 0 22px;flex:1}
+.sticker li{padding:9px 0;border-top:1px solid var(--line);font-size:15px;display:flex;gap:10px}
+.sticker li::before{content:"✓";color:var(--go);font-weight:900}
+.sticker li.no{color:var(--mute)}
+.sticker li.no::before{content:"–";color:var(--mute)}
+.need{margin-top:20px;font-size:15px;color:var(--mute)}
+details{border-top:1px solid var(--line);padding:16px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{font:700 18px Archivo,sans-serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--go);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:12px 0 0;color:var(--mute);max-width:60em}
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:40px}
+.cta{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+footer{font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer p{margin:0 0 6px}
+@media(max-width:900px){.hero,.faq{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.inside{grid-template-columns:repeat(2,minmax(0,1fr))}.plans{grid-template-columns:minmax(0,1fr);max-width:480px}}
+@media(max-width:600px){.navlinks a:not(.btn){display:none}.two,.inside{grid-template-columns:minmax(0,1fr)}.ev{grid-template-columns:64px 16px minmax(0,1fr);gap:10px}.sub{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.ev{transition:none}}
+</style>
+</head>
+<body>
+
+<nav>
+<a class="logo" href="#top" style="display:flex;align-items:center;gap:10px"><img src="logo.png" alt="" width="34" height="34" style="border-radius:50%">Universal <b>Ventures</b></a>
+<div class="navlinks"><a href="#how">How it works</a><a href="#inside">What's inside</a><a href="#faq">FAQ</a><a class="btn sm" href="#plans">See plans</a></div>
+</nav>
+
+<header class="band" id="top">
+<div class="wrap hero">
+<div>
+<h1>Never lose a customer lead again</h1>
+<p class="sub">An AI assistant for your internet sales team. It drafts every lead reply in minutes, keeps follow-ups going for 30 days, and does the auction homework down to a max bid. Your people approve every message.</p>
+<a class="btn" href="#plans">Get the kit, from $29</a>
+<p class="trust">One-time download. Set up in an afternoon. 14-day refund.</p>
+</div>
+<div class="log" aria-label="Example: one internet lead handled from first message to appointment">
+<div class="loghead"><span>Internet lead · 2021 Tacoma TRD</span><span>Example</span></div>
+<div class="ev on"><div class="t">9:47 pm</div><div class="dot"></div><div><b>Lead comes in after hours</b><span>"Is it still available? I have a trade."</span></div></div>
+<div class="ev on"><div class="t">9:49 pm</div><div class="dot"></div><div><b>Reply drafted in your store's voice</b><span>Confirms the truck, asks for a time to come in</span></div></div>
+<div class="ev on"><div class="t">8:05 am</div><div class="dot"></div><div><b>Your rep approves and sends</b><span>One click, no typing</span></div></div>
+<div class="ev on"><div class="t">Day 3</div><div class="dot"></div><div><b>Follow-up goes out</b><span>A walkaround video and two appointment times</span></div></div>
+<div class="ev win"><div class="t">Day 4</div><div class="dot"></div><div><b>Appointment set: Saturday, 11 am</b><span>Logged in the CRM automatically</span></div></div>
+</div>
+</div>
+</header>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>The two things that cost dealers the most</h2>
+<div class="two">
+<div class="prob"><div class="big">Follow-up</div><h3>Leads go cold while your team is busy</h3><p class="mute" style="color:var(--mute)">Internet customers expect an answer in minutes, and most need several touches before they come in. No team can write every reply and every day-14 follow-up by hand. The kit drafts them all so your team just reviews and sends.</p></div>
+<div class="prob"><div class="big">Finding cars</div><h3>Good inventory takes hours of auction homework</h3><p style="color:var(--mute)">Searching the lanes, reading condition reports, running history and comps. The kit has the AI do that homework for your buy list and hand you a max bid with the math shown. You still place every bid.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band dark" id="how">
+<div class="wrap">
+<h2>Three clicks, one paste</h2>
+<p class="mute" style="max-width:40em">No software to install from us and no tech skills needed. The kit walks you through every click with screenshots.</p>
+<div class="steps">
+<div class="st"><div class="n">1</div><h3>Get the AI assistant</h3><p>Sign up for a popular AI assistant (about $20 a month) and download its app.</p></div>
+<div class="st"><div class="n">2</div><h3>Add it to Chrome</h3><p>One click adds the assistant to Chrome so it can work inside your web-based CRM.</p></div>
+<div class="st"><div class="n">3</div><h3>Paste the setup</h3><p>Paste one block of text. The assistant interviews you about your store and builds your profile.</p></div>
+<div class="st"><div class="n">4</div><h3>Work your leads</h3><p>Daily prompts for replies, follow-ups and auctions. Nothing sends without your OK.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="inside">
+<div class="wrap">
+<h2>What's inside the kit</h2>
+<div class="inside">
+<div><h3>Store setup prompt</h3><p>Trains the AI on your hours, staff, inventory, tone and what it's never allowed to say.</p></div>
+<div><h3>Lead replies</h3><p>An email and a text draft for any lead in about two minutes, aimed at a set appointment.</p></div>
+<div><h3>CRM autopilot</h3><p>Works through new leads inside any web-based CRM, drafts replies, logs notes and books appointments.</p></div>
+<div><h3>30-day follow-up</h3><p>Day 1, 3, 7, 14 and 30 messages for every lead that goes quiet, with opt-outs respected.</p></div>
+<div><h3>Auction buyer</h3><p>Finds matches, skips check engine lights, bad transmissions and odometer problems, estimates recon, adds transport and buy fees, and gives a max bid.</p></div>
+<div><h3>Safety rules</h3><p>No prices you didn't approve, no credit promises, texts only with permission, a person approves everything.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="plans" style="background:var(--soft)">
+<div class="wrap">
+<h2>Pick your plan</h2>
+<p style="color:var(--mute)">Pay once, download right away. No subscription to us. Complete includes everything, auction buying too.</p>
+<div class="plans">
+<div class="sticker"><div class="stk"><span>STARTER</span><span>Lead replies</span></div><div class="stbody"><div class="price">$29<small>one time</small></div><ul><li>AI assistant and Chrome setup, step by step</li><li>Store setup prompt</li><li>Lead reply prompt, email and text</li><li class="no">CRM autopilot</li><li class="no">30-day follow-up</li><li class="no">Auction buyer</li></ul><div style="background:var(--soft);border-radius:8px;padding:12px 14px;margin:0 0 18px;font-size:14px"><b style="display:block;margin-bottom:4px">Optional add-on guide included</b>Set up an AI team that answers your phones 24/7, replies to your inbox, posts to your Facebook page automatically, finds new leads and helps your website show up on Google. About $24 to $44 a month, billed by that service.</div><a class="btn dark buy" data-plan="starter" href="#plans">Get Starter</a></div></div>
+<div class="sticker best"><div class="stk"><span>DEALER PRO</span><span>Most popular</span></div><div class="stbody"><div class="price">$49<small>one time</small></div><ul><li>Everything in Starter</li><li>CRM autopilot for web-based CRMs</li><li>30-day follow-up sequence</li><li>No-show and appointment messages</li><li class="no">Auction buyer</li></ul><div style="background:var(--soft);border-radius:8px;padding:12px 14px;margin:0 0 18px;font-size:14px"><b style="display:block;margin-bottom:4px">Optional add-on guide included</b>Set up an AI team that answers your phones 24/7, replies to your inbox, posts to your Facebook page automatically, finds new leads and helps your website show up on Google. About $24 to $44 a month, billed by that service.</div><a class="btn buy" data-plan="pro" href="#plans">Get Dealer Pro</a></div></div>
+<div class="sticker"><div class="stk"><span>COMPLETE</span><span>Sales and buying</span></div><div class="stbody"><div class="price">$69<small>one time</small></div><ul><li>Everything in Dealer Pro</li><li>Auction buyer with max bid math</li><li>Skips check engine lights, bad transmissions and odometer problems</li><li>Works with vAuto, AccuTrade, Black Book and others</li><li>Free kit updates for 12 months</li></ul><div style="background:var(--soft);border-radius:8px;padding:12px 14px;margin:0 0 18px;font-size:14px"><b style="display:block;margin-bottom:4px">Optional add-on guide included</b>Set up an AI team that answers your phones 24/7, replies to your inbox, posts to your Facebook page automatically, finds new leads and helps your website show up on Google. About $24 to $44 a month, billed by that service.</div><a class="btn dark buy" data-plan="complete" href="#plans">Get Complete</a></div></div>
+</div>
+<div class="sticker" style="margin-top:22px;flex-direction:row;flex-wrap:wrap"><div class="stk" style="flex:1 1 100%"><span>AUCTION BUYER</span><span>Just the buying side</span></div><div class="stbody" style="flex-direction:row;flex-wrap:wrap;gap:18px 32px;align-items:center"><div class="price">$49<small>one time</small></div><p style="flex:1 1 22em;margin:0;color:var(--mute)">For used-car managers and wholesalers. Searches your buy list, skips check engine lights, bad transmissions and odometer problems, estimates recon, adds transport and buy fees, and gives a max bid with the math shown. Includes AI assistant and Chrome setup.</p><a class="btn dark buy" data-plan="auction" href="#plans">Get Auction Buyer</a></div></div>
+<div class="need" style="border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:18px 20px"><p style="margin:0 0 8px;color:var(--ink);font-weight:700">Monthly costs from other companies (not from us)</p><p style="margin:0 0 10px">The kit is a one-time purchase that shows you how to set up and run these tools. It doesn't include them. You pay each company directly, and their prices can change:</p><ul style="margin:0 0 10px;padding-left:20px"><li>AI assistant, required: about $20 a month. Heavy daily use may need a higher plan.</li><li>AI phone, inbox and social media service, optional: about $24 to $44 a month.</li><li>Tools you likely already pay for: your web-based CRM, auction memberships, appraisal tool (vAuto, AccuTrade, Black Book and others) and history reports (Carfax or AutoCheck).</li></ul><p style="margin:0">You'll need a computer with Google Chrome. Universal Ventures is not affiliated with these companies and may earn commissions from partner links.</p></div>
+</div>
+</section>
+
+<section class="band" id="faq">
+<div class="wrap faq">
+<div><h2>Questions</h2><p style="color:var(--mute)">Still stuck? Call or text (240) 427-5165, or email universalventures62@gmail.com.</p></div>
+<div>
+<details><summary>Will it work with my CRM?</summary><p>If you log into your CRM in Google Chrome, it should work. The assistant reads the screen and types in the boxes the same way a person would. If your CRM is a program installed on the computer, the lead reply prompts still work; you copy and paste instead. Check your CRM's terms of use before letting an AI assistant work in it.</p></details>
+<details><summary>Does the AI send messages on its own?</summary><p>No. Every prompt tells the assistant to stop and show you the draft. Your team says send, change it, or skip.</p></details>
+<details><summary>Is this meant to replace my internet team?</summary><p>It's built to make them faster. They handle the conversations and the people; the AI handles the typing, the reminders and the homework. How you staff your store is your call.</p></details>
+<details><summary>Will it quote prices or promise financing?</summary><p>Only numbers you put in your store profile. The setup locks in rules: no unapproved prices, payments, rates or trade values, and no credit promises.</p></details>
+<details><summary>How accurate are the repair estimates?</summary><p>They're educated guesses from photos and condition reports, and they can be wrong. Every auction report says so. Inspect the car or get a mechanic's estimate before you bid. You set the rules and place every bid yourself.</p></details>
+<details><summary>What does it cost to run?</summary><p>The kit is a one-time purchase. The AI assistant it uses is a separate subscription, about $20 a month. The optional phone, inbox and Facebook service runs about $24 to $44 a month.</p></details>
+<details><summary>What if I can't get it working?</summary><p>Email us within 14 days of buying and we'll refund you.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band dark">
+<div class="wrap cta">
+<h2 style="margin:0">Answer every lead tonight, not tomorrow.</h2>
+<a class="btn" href="#plans">See plans</a>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+<p>© 2026 Universal Ventures LLC · AI Internet Sales Kit · Mechanicsville, MD · (240) 427-5165 · universalventures62@gmail.com · universalventuresllc.com</p>
+<p>Not made or endorsed by any AI, CRM or appraisal company. Universal Ventures may earn commissions from partner links in the kit. Timeline above is an example.</p>
+</div>
+</footer>
+
+<script>
+{
+// Paste each Gumroad version link here when the product is live.
+const BUY={starter:"https://ventureverse5.gumroad.com/l/borwdl?option=0",pro:"https://ventureverse5.gumroad.com/l/borwdl?option=1",complete:"https://ventureverse5.gumroad.com/l/borwdl?option=2",auction:"https://ventureverse5.gumroad.com/l/borwdl?option=3"};
+document.querySelectorAll('.buy').forEach(a=>{
+  const u=BUY[a.dataset.plan];
+  if(u){a.href=u}else{a.href="mailto:universalventures62@gmail.com?subject=AI%20Internet%20Sales%20Kit";a.textContent="Launching soon: email us"}
+});
+const evs=[...document.querySelectorAll('.ev')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce){
+  let i=0;
+  const play=()=>{evs.forEach((e,k)=>e.classList.toggle('wait',k>i));i=i>=evs.length-1?0:i+1;};
+  evs.forEach(e=>e.classList.add('wait'));
+  setTimeout(()=>{play();const timer=setInterval(play,1300);},400);
+}
+}
+</script>
+
+</body>
+</html>
