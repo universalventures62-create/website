@@ -118,7 +118,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .step.opt .n{background:transparent;color:var(--ink);border:2px dashed #9aa4ae}
 .step p{margin:0;color:var(--mute);font-size:16px}
 .step .btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-.done .n{background:var(--bid)}
+.lock{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border:1px dashed #9aa4ae;border-radius:6px;color:var(--mute);font:600 15px "IBM Plex Sans",sans-serif;white-space:nowrap}
+.lock::before{content:"";width:12px;height:10px;border:2px solid currentColor;border-radius:2px;box-shadow:0 -6px 0 -2px var(--paper),0 -7px 0 -1px currentColor}
 
 /* follow-up */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,64px);align-items:start}
@@ -261,12 +262,12 @@ footer a{color:var(--white)}
 
 <section class="setup pad" id="setup"><div class="wrap">
 <h2>Up and running in 5 minutes</h2>
-<p class="lede">Click each button in order. Steps 1 and 2 are free downloads from the company that makes the AI. Step 3 is the kit.</p>
+<p class="lede">Buy the kit and everything else is inside it, with a button for each step.</p>
 <ol class="steps">
-<li class="step"><div class="n">1</div><div><h3>Download the AI package</h3><p>The AI assistant that does the work. Make an account and pick the Pro plan, about $20 a month.</p></div><div class="btns"><a class="btn ink sm" href="https://claude.ai/download" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Download the AI package</a></div></li>
-<li class="step"><div class="n">2</div><div><h3>Add the AI to Chrome</h3><p>Opens the Chrome Web Store page. Click "Add to Chrome", then pin the AI to your toolbar. This lets it work your auction, Carfax and appraisal tool in Chrome while you watch.</p></div><div class="btns"><a class="btn ink sm" href="https://claude.com/chrome" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add to Chrome</a></div></li>
-<li class="step"><div class="n">3</div><div><h3>Get the Auction Buyer kit</h3><p>Download it, type in your buy list and tick your deal breakers once. Every sale day, one button copies your instructions and opens your auction. Click the AI icon, paste, and it takes over.</p></div><div class="btns"><a class="btn buy sm gr" data-plan="auction" href="#pricing">Buy and download, $49</a></div></li>
-<li class="step opt"><div class="n">+</div><div><h3>Optional: AI for your phones, inbox and Facebook</h3><p>Marblism answers your calls 24/7, replies to email and posts your inventory to Facebook. Sign up through this button for 10% off.</p></div><div class="btns"><a class="btn line sm" href="https://marblism.com?via=dealerkit" target="_blank" rel="noopener sponsored">Get Marblism, 10% off</a></div></li>
+<li class="step"><div class="n">1</div><div><h3>Buy the Auction Buyer kit</h3><p>Secure checkout through Gumroad. Your download is ready the moment you pay.</p></div><div class="btns"><a class="btn buy sm gr" data-plan="auction" href="#pricing">Buy now, $49</a></div></li>
+<li class="step"><div class="n">2</div><div><h3>Download the AI package</h3><p>Your kit has the download button. Make an account and pick the Pro plan, about $20 a month.</p></div><div class="btns"><span class="lock">Unlocks after purchase</span></div></li>
+<li class="step"><div class="n">3</div><div><h3>Add the AI to Chrome</h3><p>One button in your kit opens the Chrome Web Store. Click "Add to Chrome" and pin it to your toolbar.</p></div><div class="btns"><span class="lock">Unlocks after purchase</span></div></li>
+<li class="step"><div class="n">4</div><div><h3>Run your first sale</h3><p>Type in your buy list and tick your deal breakers once. Every sale day, one button copies your instructions and opens your auction. Click the AI icon, paste, and it takes over.</p></div><div class="btns"><span class="lock">Unlocks after purchase</span></div></li>
 </ol>
 </div></section>
 
