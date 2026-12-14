@@ -4,265 +4,413 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI Auction Buyer for Car Dealers | Universal Ventures</title>
-<meta name="description" content="AI that scans 300 auction cars in 10 minutes, runs the Carfax, estimates repairs and fees, checks local comps and hands you a max bid. Plus follow-up on every lead in your CRM.">
+<meta name="description" content="AI that goes through the whole auction run list, throws out the junk, estimates repairs, runs history and comps, and gives you a max bid on every car worth buying. $49 one time.">
 <link rel="icon" type="image/png" href="logo.png">
-<meta property="og:title" content="Stop overpaying at the auction | AI Auction Buyer for Car Dealers">
-<meta property="og:description" content="AI scans 300 auction cars in 10 minutes and hands you a max bid on every one. Plus follow-up on every lead in your CRM.">
+<meta property="og:title" content="Know your max bid before the car hits the lane">
+<meta property="og:description" content="AI scans about 300 auction cars in 10 minutes and gives you a max bid on every car worth buying. You place the bids.">
 <meta property="og:image" content="https://universalventuresllc.com/cover.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion, but for working dealers: confident, plain, no hype
-   IDEA the dealership itself: a lead log on the desk and window stickers on the lot
-   PICTURE one morning: auction scan to max bids, then follow-up on every lead
-   COLOUR white ground, ink #0d0f12, signal green #1fb86b for "answered", black bands
-   TYPE Archivo 800 display + Inter text
-   LAYOUT hero: headline left, timeline right; phone stacks headline, timeline, button */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f12);--ink:light-dark(#0d0f12,#f2f4f6);--mute:light-dark(#5a6470,#9aa5b0);--line:light-dark(#e1e5ea,#262c33);--soft:light-dark(#f4f6f8,#161a1f);--go:#1fb86b;--goink:#04210f;--band:#0d0f12;--bandink:#f2f4f6}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* Subject: the auction lane. Run lists, condition grades, grease pencil on the windshield.
+   Colour: asphalt #1c232b, lane paper #f6f7f5, grease-pencil yellow #ffd23f, bid green #138a4f, skip red #c8402e
+   Type: Barlow Condensed (lane boards, window stickers) + IBM Plex Sans
+   One loud thing: the run-list scanner in the hero. Everything else quiet. */
+:root{--ink:#1c232b;--paper:#f6f7f5;--white:#fff;--mute:#5b6672;--line:#dde1e5;--pencil:#ffd23f;--bid:#138a4f;--skip:#c8402e;--asph:#1c232b;--asph2:#252e38;--asphline:#36414d;--asphmute:#a3aeb9}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
-.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1180px;margin:0 auto}
-h1,h2,h3{font-family:Archivo,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
-h1{font-size:clamp(38px,6vw,68px);font-weight:900}
-h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin-bottom:14px}
-h3{font-size:21px;font-weight:800;margin-bottom:6px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;line-height:1;margin:0;letter-spacing:0}
+h1{font-size:clamp(46px,7vw,86px);font-weight:800}
+h2{font-size:clamp(36px,4.6vw,56px);font-weight:800;margin-bottom:14px}
+h3{font-size:26px;font-weight:700;margin-bottom:6px}
 p{margin:0 0 14px}
 a{color:inherit}
-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line)}
-.logo{font:900 18px Archivo,sans-serif;letter-spacing:-.01em;text-decoration:none}
-.logo b{color:var(--go)}
-.navlinks{display:flex;gap:22px;align-items:center;font-weight:600;font-size:15px}
-.navlinks a{text-decoration:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:8px;background:var(--go);color:var(--goink);font:800 17px Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer}
-.btn:hover{filter:brightness(1.07)}
-.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.btn.dark{background:var(--ink);color:var(--bg)}
-.sm{min-height:40px;padding:0 16px;font-size:15px}
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
-.sub{font-size:19px;color:var(--mute);max-width:34em;margin:18px 0 26px}
-.trust{font-size:14px;color:var(--mute);margin-top:14px}
-.log{background:var(--band);color:var(--bandink);border-radius:14px;padding:22px 22px 10px;box-shadow:0 1px 0 #ffffff10 inset}
-.loghead{display:flex;justify-content:space-between;font-size:13px;color:#9aa5b0;border-bottom:1px solid #262c33;padding-bottom:12px;margin-bottom:6px}
-.ev{display:grid;grid-template-columns:76px 18px minmax(0,1fr);gap:12px;padding:11px 0;align-items:start}
-.t{font:700 14px Archivo,sans-serif;color:#9aa5b0;white-space:nowrap;padding-top:1px}
-.dot{width:14px;height:14px;border-radius:50%;border:2px solid #4a545e;margin-top:4px;position:relative}
-.ev:not(:last-child) .dot::after{content:"";position:absolute;left:4px;top:14px;width:2px;height:40px;background:#262c33}
-.ev.on .dot{background:var(--go);border-color:var(--go)}
-.ev.win .dot{background:#fff;border-color:#fff}
-.ev b{display:block;font-weight:600;font-size:15px}
-.ev span{display:block;font-size:14px;color:#9aa5b0}
-.ev.win b{font:800 17px Archivo,sans-serif;color:var(--go)}
-.ev{opacity:1;transition:opacity .4s}
-.ev.wait{opacity:.25}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
-.prob{border-top:4px solid var(--ink);padding-top:18px}
-.prob .big{font:900 clamp(34px,4vw,48px) Archivo,sans-serif;letter-spacing:-.02em;color:var(--go);line-height:1;margin-bottom:8px}
-.dark{background:var(--band);color:var(--bandink)}
-.dark .mute{color:#9aa5b0}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
-.st{border-top:2px solid #39424c;padding-top:16px}
-.st .n{font:900 42px Archivo,sans-serif;color:var(--go);line-height:1;margin-bottom:10px}
-.st p{color:#b8c1ca;font-size:15px}
-.inside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
-.inside div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:20px}
-.inside p{color:var(--mute);font-size:15px;margin:0}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px;align-items:stretch}
-.sticker{border:2px solid var(--ink);border-radius:6px;padding:0;display:flex;flex-direction:column;background:var(--bg)}
-.sticker.best{border-width:3px;box-shadow:8px 8px 0 var(--go)}
-.stk{background:var(--ink);color:var(--bg);padding:10px 18px;font:800 14px Archivo,sans-serif;display:flex;justify-content:space-between}
-.stbody{padding:20px 18px;display:flex;flex-direction:column;flex:1}
-.price{font:900 46px Archivo,sans-serif;letter-spacing:-.02em;line-height:1}
-.price small{font-size:16px;font-weight:600;color:var(--mute);margin-left:6px}
-.sticker ul{list-style:none;padding:0;margin:18px 0 22px;flex:1}
-.sticker li{padding:9px 0;border-top:1px solid var(--line);font-size:15px;display:flex;gap:10px}
-.sticker li::before{content:"✓";color:var(--go);font-weight:900}
-.sticker li.no{color:var(--mute)}
-.sticker li.no::before{content:"–";color:var(--mute)}
-.need{margin-top:20px;font-size:15px;color:var(--mute)}
-details{border-top:1px solid var(--line);padding:16px 0}
+.pad{padding-inline:max(5vw,18px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+section{padding-block:clamp(56px,8vw,104px)}
+.lede{font-size:19px;color:var(--mute);max-width:36em}
+.num{font-variant-numeric:tabular-nums}
+
+/* buttons */
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:6px;border:2px solid transparent;font:700 22px "Barlow Condensed",sans-serif;text-decoration:none;cursor:pointer;transition:transform .12s,background .12s}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--pencil);outline-offset:3px}
+.btn.buy{background:var(--pencil);color:var(--ink)}
+.btn.buy:hover{background:#ffdc66}
+.btn.ink{background:var(--ink);color:var(--white)}
+.btn.ink:hover{background:#2c3641}
+.btn.line{border-color:currentColor;background:transparent}
+.btn.sm{min-height:42px;padding:0 18px;font-size:19px}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(246,247,245,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 24px "Barlow Condensed",sans-serif}
+.logo img{width:36px;height:36px;border-radius:50%}
+.links{display:flex;align-items:center;gap:26px;font-weight:600;font-size:15px}
+.links a{text-decoration:none}
+.links a:not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
+
+/* hero */
+.hero{background:var(--asph);color:var(--white);padding-block:clamp(48px,7vw,92px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(30px,5vw,64px);align-items:center}
+.hero .lede{color:var(--asphmute);margin:20px 0 28px}
+.hero .lede b{color:var(--white)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.small{font-size:14px;color:var(--asphmute);margin-top:16px}
+
+/* run list scanner */
+.lane{background:var(--asph2);border:1px solid var(--asphline);border-radius:10px;overflow:hidden}
+.lanehead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--asphline)}
+.lanehead b{font:700 22px "Barlow Condensed",sans-serif}
+.lanehead span{font-size:13px;color:var(--asphmute)}
+.tally{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--asphline)}
+.tally div{padding:10px 16px;border-right:1px solid var(--asphline)}
+.tally div:last-child{border-right:0}
+.tally small{display:block;font-size:12px;color:var(--asphmute)}
+.tally strong{font:800 30px "Barlow Condensed",sans-serif}
+.tally .g{color:#4fd18b}.tally .r{color:#ff8a78}
+.rows{list-style:none;margin:0;padding:0;max-height:384px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid #2e3843;font-size:15px;transition:background .25s,opacity .25s}
+.row .car b{display:block;font-weight:600}
+.row .car span{font-size:13px;color:var(--asphmute)}
+.row .tag{font:700 18px "Barlow Condensed",sans-serif;padding:3px 10px;border-radius:4px;white-space:nowrap;opacity:0}
+.row.scan{background:#2f3a46}
+.row.skip .car{opacity:.45}
+.row.skip .car b{text-decoration:line-through;text-decoration-color:var(--skip);text-decoration-thickness:2px}
+.row.skip .tag{opacity:1;color:#ffb3a7;border:1px solid #6b3a33}
+.row.bid .tag{opacity:1;background:var(--pencil);color:var(--ink);transform:rotate(-2deg)}
+.lanefoot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px}
+.lanefoot p{margin:0;font-size:13px;color:var(--asphmute)}
+
+/* checks */
+.checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:34px;border-top:2px solid var(--ink)}
+.checks div{padding:22px 22px 22px 0;border-bottom:1px solid var(--line)}
+.checks div:nth-child(3n+2),.checks div:nth-child(3n+3){padding-left:22px;border-left:1px solid var(--line)}
+.checks p{color:var(--mute);font-size:16px;margin:0}
+
+/* calculator */
+.calc{background:var(--white);border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:30px;overflow:hidden}
+.inputs{padding:28px;display:grid;gap:16px}
+.inputs label{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px;align-items:center;font-weight:600;font-size:16px}
+.inputs label small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.money{display:flex;align-items:center;border:1px solid #c3cad1;border-radius:6px;background:var(--white)}
+.money span{padding-left:12px;color:var(--mute)}
+.money input{width:100%;border:0;background:transparent;font:600 18px "IBM Plex Sans",sans-serif;padding:10px 12px 10px 4px;font-variant-numeric:tabular-nums;border-radius:6px}
+.result{background:var(--asph);color:var(--white);padding:28px;display:flex;flex-direction:column}
+.result table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:16px}
+.result td{padding:8px 0;border-bottom:1px solid var(--asphline)}
+.result td:last-child{text-align:right}
+.result .minus td{color:var(--asphmute)}
+.maxbid{margin-top:auto;padding-top:22px}
+.maxbid small{display:block;color:var(--asphmute);font-size:14px}
+.maxbid strong{display:inline-block;font:800 clamp(56px,7vw,80px)/1 "Barlow Condensed",sans-serif;color:var(--ink);background:var(--pencil);padding:6px 16px 2px;border-radius:4px;transform:rotate(-1.5deg);margin-top:8px}
+.maxbid p{margin:16px 0 0;font-size:14px;color:var(--asphmute)}
+
+/* setup */
+.setup{background:var(--white);border-block:1px solid var(--line)}
+.steps{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:14px}
+.step{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:20px;align-items:center;padding:22px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.step .n{width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--white);display:grid;place-items:center;font:800 28px "Barlow Condensed",sans-serif}
+.step.opt .n{background:transparent;color:var(--ink);border:2px dashed #9aa4ae}
+.step p{margin:0;color:var(--mute);font-size:16px}
+.step .btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.done .n{background:var(--bid)}
+
+/* follow-up */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,64px);align-items:start}
+.thread{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:20px;display:grid;gap:10px}
+.msg{max-width:84%;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.45}
+.msg.in{background:#e8ebee;justify-self:start;border-bottom-left-radius:4px}
+.msg.out{background:var(--ink);color:var(--white);justify-self:end;border-bottom-right-radius:4px}
+.thread small{color:var(--mute);font-size:12px;text-align:center}
+.flist{list-style:none;padding:0;margin:22px 0 0}
+.flist li{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px}
+.flist b{font:700 20px "Barlow Condensed",sans-serif}
+
+/* founder */
+.founder{background:var(--asph);color:var(--white)}
+.quote{max-width:900px}
+.quote blockquote{margin:0;font:700 clamp(28px,3.4vw,42px)/1.15 "Barlow Condensed",sans-serif}
+.quote figcaption{margin-top:22px;color:var(--asphmute);font-size:16px}
+.quote figcaption b{color:var(--white)}
+.promise{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:48px;padding-top:30px;border-top:1px solid var(--asphline)}
+.promise b{display:block;font:700 22px "Barlow Condensed",sans-serif}
+.promise span{color:var(--asphmute);font-size:15px}
+
+/* pricing */
+.feature{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);background:var(--white);border:2px solid var(--ink);border-radius:10px;overflow:hidden;margin-top:30px}
+.feature .l{padding:30px}
+.feature .r{background:var(--pencil);padding:30px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.price{font:800 72px/1 "Barlow Condensed",sans-serif}
+.price small{font:500 17px "IBM Plex Sans",sans-serif;margin-left:6px}
+.ticks{list-style:none;margin:16px 0 0;padding:0;columns:2;column-gap:28px}
+.ticks li{padding:6px 0 6px 26px;position:relative;font-size:16px;break-inside:avoid}
+.ticks li::before{content:"";position:absolute;left:0;top:13px;width:14px;height:8px;border-left:3px solid var(--bid);border-bottom:3px solid var(--bid);transform:rotate(-45deg)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.plan{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column}
+.plan .price{font-size:52px}
+.plan p{color:var(--mute);font-size:15px;flex:1;margin:12px 0 20px}
+.costs{margin-top:22px;font-size:15px;color:var(--mute);max-width:60em}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr);gap:48px}
+details{border-top:1px solid var(--line);padding:18px 0}
 details:last-child{border-bottom:1px solid var(--line)}
-summary{font:700 18px Archivo,sans-serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::after{content:"+";color:var(--go);font-size:24px;line-height:1}
-details[open] summary::after{content:"–"}
-details p{margin:12px 0 0;color:var(--mute);max-width:60em}
-.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:40px}
-.cta{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-footer{font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
-footer p{margin:0 0 6px}
-@media(max-width:900px){.hero,.faq{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.inside{grid-template-columns:repeat(2,minmax(0,1fr))}.plans{grid-template-columns:minmax(0,1fr);max-width:480px}}
-@media(max-width:600px){.navlinks a:not(.btn){display:none}.two,.inside{grid-template-columns:minmax(0,1fr)}.ev{grid-template-columns:64px 16px minmax(0,1fr);gap:10px}.sub{font-size:17px}}
-@media(prefers-reduced-motion:reduce){.ev{transition:none}}
+summary{font:700 23px "Barlow Condensed",sans-serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:28px;line-height:.8}
+details[open] summary::after{content:"\2013"}
+details p{margin:10px 0 0;color:var(--mute);max-width:60em}
+
+.closer{background:var(--pencil)}
+.closer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.closer h2{margin:0;max-width:16em}
+footer{background:var(--asph);color:var(--asphmute);font-size:14px;padding-block:40px}
+footer p{margin:0 0 8px}
+footer a{color:var(--white)}
+
+@media(max-width:960px){
+ .hero .wrap,.split,.faq,.feature,.calc{grid-template-columns:minmax(0,1fr)}
+ .checks,.promise{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .checks div,.checks div:nth-child(3n+2),.checks div:nth-child(3n+3){padding:18px 18px 18px 0;border-left:0}
+ .plans{grid-template-columns:minmax(0,1fr)}
+ .step{grid-template-columns:52px minmax(0,1fr)}
+ .step .btns{grid-column:1/-1;justify-content:flex-start}
+ .links a:not(.btn){display:none}
+}
+@media(max-width:560px){
+ .checks,.promise{grid-template-columns:minmax(0,1fr)}
+ .ticks{columns:1}
+ .inputs label{grid-template-columns:minmax(0,1fr) 120px}
+ .tally strong{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.row,.btn{transition:none}}
 </style>
 </head>
 <body>
 
-<nav>
-<a class="logo" href="#top" style="display:flex;align-items:center;gap:10px"><img src="logo.png" alt="" width="34" height="34" style="border-radius:50%">Universal <b>Ventures</b></a>
-<div class="navlinks"><a href="#does">What it does</a><a href="#how">How it works</a><a href="#inside">What's inside</a><a href="#faq">FAQ</a><a class="btn sm" href="#plans">See plans</a></div>
-</nav>
+<nav class="pad"><div class="wrap">
+<a class="logo" href="#top"><img src="logo.png" alt="">Universal Ventures</a>
+<div class="links"><a href="#demo">Demo</a><a href="#calculator">Max bid calculator</a><a href="#setup">Setup</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="btn buy sm gr" data-plan="auction" href="#pricing">Buy now, $49</a></div>
+</div></nav>
 
-<header class="band" id="top">
-<div class="wrap hero">
+<header class="hero pad" id="top"><div class="wrap">
 <div>
-<h1>Stop overpaying at the auction.</h1>
-<p class="sub">AI scans <b>300 auction cars in 10 minutes</b>, throws out the junk, reads the photos, runs the Carfax, adds your fees, checks local comps and hands you a <b>max bid on every car worth buying</b>. You place the bids.</p>
-<p class="sub" style="font-size:17px;margin-top:-6px"><b>Plus:</b> it works every lead in your CRM, day 1 to day 30, so you never lose a customer again.</p>
-<a class="btn" href="#plans">Get the kit, from $29</a>
-<p class="trust">One-time download. Set up in an afternoon.</p>
+<h1>Know your max bid before the car hits the lane.</h1>
+<p class="lede">AI goes through the whole run list, about <b>300 cars in 10 minutes</b>. It throws out the junk, reads the photos and condition reports, estimates repairs, runs history and local comps, and gives you a <b>max bid on every car worth buying</b>. You place the bids.</p>
+<div class="acts">
+<a class="btn buy gr" data-plan="auction" href="#pricing">Get Auction Buyer, $49</a>
+<button class="btn line" id="heroScan" type="button" style="color:var(--white)">Watch it scan</button>
 </div>
-<div class="log" aria-label="Example: AI working one morning's auction run and then the day's follow-up">
-<div class="loghead"><span>This morning at your store</span><span>Example</span></div>
-<div class="ev on"><div class="t">7:00 am</div><div class="dot"></div><div><b>Scans the auction run lists</b><span>312 cars checked against your buy list</span></div></div>
-<div class="ev on"><div class="t">7:04 am</div><div class="dot"></div><div><b>Throws out the junk</b><span>211 skipped: bad titles, check engine lights, transmissions, rolled odometers</span></div></div>
-<div class="ev on"><div class="t">7:07 am</div><div class="dot"></div><div><b>Reads photos and condition reports</b><span>Repair cost estimated on the rest</span></div></div>
-<div class="ev on"><div class="t">7:09 am</div><div class="dot"></div><div><b>Runs Carfax, fees and local comps</b><span>Auction and transport fees entered in your appraisal tool</span></div></div>
-<div class="ev win"><div class="t">7:10 am</div><div class="dot"></div><div><b>18 cars worth bidding</b><span>Max bid on every one, math shown. You place the bids.</span></div></div>
-<div class="ev on"><div class="t">8:30 am</div><div class="dot"></div><div><b>Works every lead in your CRM</b><span>Day 1, 3, 7, 14 and 30 texts and emails drafted for approval</span></div></div>
+<p class="small">One-time purchase. Instant download. Secure checkout through Gumroad.</p>
 </div>
-</div>
-</header>
 
-<section class="band" style="padding-top:0">
-<div class="wrap">
-<h2>The two things that cost dealers the most money</h2>
-<div class="two">
-<div class="prob"><div class="big">Finding cars</div><h3>Good inventory takes hours of auction homework</h3><p style="color:var(--mute)">Searching the lanes, reading condition reports, running the Carfax and pulling comps. The kit has the AI do that homework for your buy list and hand you a max bid with the math shown. You still place every bid.</p></div>
-<div class="prob"><div class="big">Follow-up</div><h3>Leads go cold while your team is busy</h3><p class="mute" style="color:var(--mute)">Internet customers expect an answer in minutes, and most need several touches before they come in. No team can keep up a real text conversation with every lead, all day, plus every day-14 follow-up. The AI does the back-and-forth and works toward a set time, and your team just approves and sends.</p></div>
+<div class="lane" id="demo" aria-label="Demo: AI scanning a sample auction run list">
+<div class="lanehead"><b>Tuesday sale, lane 4</b><span>Demo with sample cars</span></div>
+<div class="tally" aria-live="polite">
+<div><small>Checked</small><strong class="num" id="tChecked">0</strong></div>
+<div><small>Thrown out</small><strong class="num r" id="tSkip">0</strong></div>
+<div><small>Worth bidding</small><strong class="num g" id="tBid">0</strong></div>
 </div>
+<ul class="rows" id="rows"></ul>
+<div class="lanefoot"><p id="laneNote">Press scan to watch it work a sample run list.</p><button class="btn buy sm" id="scanBtn" type="button">Scan run list</button></div>
 </div>
-</section>
+</div></header>
 
-<section class="band" id="does" style="padding-top:0">
-<div class="wrap">
-<h2>Two jobs your team hates. Done by AI.</h2>
-<p style="color:var(--mute);max-width:44em">Most dealers already have a CRM that sends an automatic first reply. What they don't have is something that keeps the conversation going, knows the inventory and gets the customer in the door. Your people stay in charge and approve what goes out.</p>
-<div class="two">
-<div class="prob"><div class="big">Buying</div><h3>Does the auction homework for you</h3><ul style="color:var(--mute);padding-left:20px;margin:10px 0 0">
-<li>Scans about 300 auction listings in 10 minutes against your buy list</li>
-<li>Looks through the photos and reads every condition report and announcement</li>
-<li>Runs the Carfax or AutoCheck and skips title, odometer, engine and transmission problems</li>
-<li>Estimates the cost to repair from the photos and report</li>
-<li>Pulls values and enters the car in your appraisal tool with the auction fee and transportation fee</li>
-<li>Checks comps in your area and tells you what you should pay, with the math shown</li>
-<li>You place every bid yourself</li>
-</ul></div>
-<div class="prob"><div class="big">Follow-up</div><h3>One command works every lead</h3><ul style="color:var(--mute);padding-left:20px;margin:10px 0 0">
-<li>Real back-and-forth text and email conversations, not canned replies</li>
-<li>Checks your website and tells customers what's in stock, with similar options if a car is gone</li>
-<li>Answers questions and negotiates a time to come in, never the price</li>
-<li>Answers your phones 24/7, takes messages and books appointments</li>
-<li>Replies to your inbox and emails customers back</li>
-<li>Posts your inventory and specials to your Facebook page automatically</li>
-<li>Finds new leads and helps your website show up on Google</li>
-<li>Works the leads in your CRM, logs notes and runs 30-day follow-up</li>
-</ul></div>
+<section class="pad"><div class="wrap">
+<h2>What it checks on every car</h2>
+<p class="lede">The same homework your best buyer does, on every listing that matches your buy list. It reports back. It never bids.</p>
+<div class="checks">
+<div><h3>Your buy list</h3><p>Years, makes, models, miles and condition grade. Anything outside it is skipped right away.</p></div>
+<div><h3>Photos and condition report</h3><p>Looks at every photo, reads announcements and estimates parts and labor for what it finds.</p></div>
+<div><h3>Deal breakers</h3><p>Frame damage, flood, salvage titles, check engine lights and transmission problems get thrown out.</p></div>
+<div><h3>Vehicle history</h3><p>Runs the VIN in Carfax or AutoCheck and flags rollbacks, mileage problems and title issues.</p></div>
+<div><h3>Your appraisal tool</h3><p>Enters the car in vAuto, AccuTrade, MMR or whatever you use, with recon, transport and auction fees.</p></div>
+<div><h3>Local comps</h3><p>Pulls retail comps within 150 miles and shows the max bid math line by line.</p></div>
 </div>
-</div>
-</section>
+</div></section>
 
-<section class="band dark" id="how">
-<div class="wrap">
-<h2>Three clicks, one paste</h2>
-<p class="mute" style="max-width:40em">No software to install from us and no tech skills needed. The kit walks you through every click with screenshots.</p>
-<div class="steps">
-<div class="st"><div class="n">1</div><h3>Get the AI assistant</h3><p>Sign up for a popular AI assistant (about $20 a month) and download its app.</p></div>
-<div class="st"><div class="n">2</div><h3>Add it to Chrome</h3><p>One click adds the assistant to Chrome so it can work inside your web-based CRM.</p></div>
-<div class="st"><div class="n">3</div><h3>Paste the setup</h3><p>Paste one block of text. The assistant interviews you about your store and builds your profile.</p></div>
-<div class="st"><div class="n">4</div><h3>Run your auctions and leads</h3><p>Paste the auction prompt before every sale, and the follow-up prompt once a day. Nothing sends without your OK.</p></div>
+<section class="pad" id="calculator" style="padding-top:0"><div class="wrap">
+<h2>Max bid calculator</h2>
+<p class="lede">This is the math the AI runs on every car. Try it with one of yours.</p>
+<div class="calc">
+<div class="inputs">
+<label for="cRetail"><span>Retail price<small>What it sells for on your lot</small></span><span class="money"><span>$</span><input id="cRetail" inputmode="numeric" value="31,900"></span></label>
+<label for="cRecon"><span>Repairs<small>Parts and labor to get it front-line ready</small></span><span class="money"><span>$</span><input id="cRecon" inputmode="numeric" value="1,200"></span></label>
+<label for="cTrans"><span>Transport</span><span class="money"><span>$</span><input id="cTrans" inputmode="numeric" value="300"></span></label>
+<label for="cFee"><span>Auction buy fee</span><span class="money"><span>$</span><input id="cFee" inputmode="numeric" value="450"></span></label>
+<label for="cGross"><span>Profit you want<small>Front-end gross per car</small></span><span class="money"><span>$</span><input id="cGross" inputmode="numeric" value="2,500"></span></label>
+</div>
+<div class="result" aria-live="polite">
+<table>
+<tr><td>Retail price</td><td id="rRetail">$31,900</td></tr>
+<tr class="minus"><td>Repairs</td><td id="rRecon">- $1,200</td></tr>
+<tr class="minus"><td>Transport</td><td id="rTrans">- $300</td></tr>
+<tr class="minus"><td>Auction buy fee</td><td id="rFee">- $450</td></tr>
+<tr class="minus"><td>Profit you want</td><td id="rGross">- $2,500</td></tr>
+</table>
+<div class="maxbid"><small>Don't bid over</small><strong class="num" id="rMax">$27,450</strong>
+<p>The kit does this for every car on the sale, with real comps and repair estimates from the photos.</p></div>
 </div>
 </div>
-</section>
+</div></section>
 
-<section class="band" id="inside">
-<div class="wrap">
-<h2>What's inside the kit</h2>
-<div class="inside">
-<div><h3>Auction buyer</h3><p>Scans about 300 listings in 10 minutes, reads the photos, runs Carfax or AutoCheck, skips check engine lights, bad transmissions and odometer problems, estimates repairs, enters auction and transport fees in your appraisal tool, checks local comps and gives a max bid.</p></div>
-<div><h3>Store setup prompt</h3><p>Trains the AI on your hours, staff, inventory, tone and what it's never allowed to say.</p></div>
-<div><h3>Text conversations</h3><p>Real back-and-forth texts, not canned replies. It answers questions, handles "I can't make it" and "what's my trade worth", and negotiates a time to come in. It never negotiates price.</p></div>
-<div><h3>CRM autopilot</h3><p>Works through new leads inside any web-based CRM, drafts replies, logs notes and books appointments.</p></div>
-<div><h3>30-day follow-up</h3><p>Day 1, 3, 7, 14 and 30 messages for every lead that goes quiet, with opt-outs respected.</p></div>
-<div><h3>Phones, inbox and Facebook</h3><p>A step-by-step guide to an AI team that answers your phones, takes messages, replies to email and posts to your Facebook page.</p></div>
-<div><h3>Safety rules</h3><p>No prices you didn't approve, no credit promises, texts only with permission, a person approves everything.</p></div>
-</div>
-</div>
-</section>
+<section class="setup pad" id="setup"><div class="wrap">
+<h2>Up and running in 5 minutes</h2>
+<p class="lede">Click each button in order. Steps 1 and 2 are free downloads from the company that makes the AI. Step 3 is the kit.</p>
+<ol class="steps">
+<li class="step"><div class="n">1</div><div><h3>Download Claude</h3><p>The AI assistant that does the work. Make an account and pick the Pro plan, about $20 a month.</p></div><div class="btns"><a class="btn ink sm" href="https://claude.ai/download" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Download Claude</a></div></li>
+<li class="step"><div class="n">2</div><div><h3>Add Claude to Chrome</h3><p>Lets it open your auction sites, appraisal tool and CRM in Chrome while you watch. Pin it to your toolbar.</p></div><div class="btns"><a class="btn ink sm" href="https://claude.com/chrome" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add to Chrome</a></div></li>
+<li class="step"><div class="n">3</div><div><h3>Get the Auction Buyer kit</h3><p>Download it, type in your buy list once, then every sale day click Copy and paste it into Claude.</p></div><div class="btns"><a class="btn buy sm gr" data-plan="auction" href="#pricing">Buy and download, $49</a></div></li>
+<li class="step opt"><div class="n">+</div><div><h3>Optional: AI for your phones, inbox and Facebook</h3><p>Marblism answers your calls 24/7, replies to email and posts your inventory to Facebook. Sign up through this button for 10% off.</p></div><div class="btns"><a class="btn line sm" href="https://marblism.com?via=dealerkit" target="_blank" rel="noopener sponsored">Get Marblism, 10% off</a></div></li>
+</ol>
+</div></section>
 
-<section class="band" id="founder" style="padding-top:0">
-<div class="wrap" style="max-width:820px">
-<div style="border-left:6px solid var(--go);background:var(--soft);border-radius:0 14px 14px 0;padding:26px 30px">
-<p style="font:800 clamp(20px,2.4vw,26px)/1.3 Archivo,sans-serif;margin:0 0 14px">"I've been in the car business 35 years. I built this for my own lot. My buyers were burning whole mornings on run lists, and my salespeople stopped following up after day two. Now I tell it to go through every lead and it texts and emails all of them, and it does the auction homework before I bid. I wouldn't run a store without it."</p>
-<p style="margin:0;color:var(--mute)"><b style="color:var(--ink)">Founder, Universal Ventures</b> · 35 years in the car business</p>
+<section class="pad"><div class="wrap split">
+<div>
+<h2>Plus: never lose another lead</h2>
+<p class="lede">Your CRM sends the auto-reply. Then the lead goes quiet. The Complete kit keeps a real text conversation going, checks your inventory, and works toward a time to come in. It negotiates the visit, never the price.</p>
+<ul class="flist">
+<li><b>Day 1</b><span>Answers the question and offers two times to come in</span></li>
+<li><b>Day 3</b><span>Sends a similar car from your inventory</span></li>
+<li><b>Day 7</b><span>Short check-in to see if plans changed</span></li>
+<li><b>Day 14</b><span>Offers a trade appraisal or test drive</span></li>
+<li><b>Day 30</b><span>Last check-in, then stops unless they want more</span></li>
+</ul>
+<p style="margin-top:18px;color:var(--mute);font-size:15px">Your team approves every message before it goes out.</p>
 </div>
-<p style="margin:16px 0 0;color:var(--mute)">Try it on your own store. Set up in an afternoon, working leads and auctions by tomorrow.</p>
+<div class="thread" aria-label="Example text conversation">
+<small>Example conversation</small>
+<div class="msg in">Is the gray Tacoma still there? I can't come in till Saturday</div>
+<div class="msg out">It is. 2021 TRD Off-Road, 38k miles. Saturday works. Want 10:00 or 1:30? I'll have it pulled up front for you.</div>
+<div class="msg in">1:30. What would you give me for my 2016 Camry?</div>
+<div class="msg out">The appraisal takes about 10 minutes in person, so we'll do it while you drive the Tacoma. You're set for Saturday at 1:30. See you then.</div>
 </div>
-</section>
+</div></section>
 
-<section class="band" id="plans" style="background:var(--soft)">
-<div class="wrap">
-<h2>Pick your plan</h2>
-<p style="color:var(--mute)">Pay once, download right away. No subscription to us. Start with the Auction Buyer, or get Complete for auction buying plus lead follow-up.</p>
-<div class="sticker" style="margin:0 0 22px;flex-direction:row;flex-wrap:wrap;border-width:3px"><div class="stk" style="flex:1 1 100%"><span>AUCTION BUYER</span><span>Just the buying side</span></div><div class="stbody" style="flex-direction:row;flex-wrap:wrap;gap:18px 32px;align-items:center"><div class="price">$49<small>one time</small></div><p style="flex:1 1 22em;margin:0;color:var(--mute)">For used-car managers and wholesalers. Searches your buy list, runs the Carfax, skips check engine lights, bad transmissions and odometer problems, estimates recon, adds transport and buy fees, and gives a max bid with the math shown. Includes AI assistant and Chrome setup.</p><a class="btn buy" data-plan="auction" href="#plans">Get Auction Buyer</a></div></div>
+<section class="founder pad"><div class="wrap">
+<figure class="quote" style="margin:0">
+<blockquote>"I've been in the car business 35 years. I built this for my own lot because my buyers were burning whole mornings on run lists. Now it does the auction homework before I bid, and it works every lead so nobody falls through the cracks."</blockquote>
+<figcaption><b>Founder, Universal Ventures</b>. Uses the kit at his own dealership.</figcaption>
+</figure>
+<div class="promise">
+<div><b>You place every bid</b><span>It reports back with the math. It never bids, watches or buys.</span></div>
+<div><b>Nothing sends on its own</b><span>Every text and email waits for your OK.</span></div>
+<div><b>Pay once</b><span>No subscription to us. Download right after checkout.</span></div>
+<div><b>Real support</b><span>Email us a screenshot and we'll walk you through it.</span></div>
+</div>
+</div></section>
+
+<section class="pad" id="pricing"><div class="wrap">
+<h2>Pricing</h2>
+<p class="lede">Pay once and download right away. Start with the Auction Buyer, or get Complete for buying plus lead follow-up.</p>
+<div class="feature">
+<div class="l">
+<h3 style="font-size:34px">Auction Buyer</h3>
+<p style="color:var(--mute);margin:6px 0 0">For used-car managers, buyers and wholesalers.</p>
+<ul class="ticks">
+<li>One-click Start Here page</li><li>Type in your buy list once</li>
+<li>Copy button for sale day</li><li>Skips frame, flood and title problems</li>
+<li>Skips check engine and transmission issues</li><li>Repair estimates from photos</li>
+<li>History, comps and fees</li><li>Max bid with the math shown</li>
+</ul>
+</div>
+<div class="r">
+<div class="price">$49<small>one time</small></div>
+<a class="btn ink gr" data-plan="auction" href="#pricing">Buy Auction Buyer</a>
+<span style="font-size:14px">Instant download after checkout</span>
+</div>
+</div>
 <div class="plans">
-<div class="sticker"><div class="stk"><span>STARTER</span><span>Lead replies</span></div><div class="stbody"><div class="price">$29<small>one time</small></div><ul><li>AI assistant and Chrome setup, step by step</li><li>Store setup prompt</li><li>Lead reply prompt, email and text</li><li class="no">CRM autopilot</li><li class="no">30-day follow-up</li><li class="no">Auction buyer</li></ul><div style="background:var(--soft);border-radius:8px;padding:12px 14px;margin:0 0 18px;font-size:14px"><b style="display:block;margin-bottom:4px">Optional add-on guide included</b>Set up an AI team that answers your phones 24/7, replies to your inbox, posts to your Facebook page automatically, finds new leads and helps your website show up on Google. About $24 to $44 a month, billed by that service.</div><a class="btn dark buy" data-plan="starter" href="#plans">Get Starter</a></div></div>
-<div class="sticker"><div class="stk"><span>DEALER PRO</span><span>Lead follow-up</span></div><div class="stbody"><div class="price">$49<small>one time</small></div><ul><li>Everything in Starter</li><li>CRM autopilot for web-based CRMs</li><li>30-day follow-up sequence</li><li>No-show and appointment messages</li><li class="no">Auction buyer</li></ul><div style="background:var(--soft);border-radius:8px;padding:12px 14px;margin:0 0 18px;font-size:14px"><b style="display:block;margin-bottom:4px">Optional add-on guide included</b>Set up an AI team that answers your phones 24/7, replies to your inbox, posts to your Facebook page automatically, finds new leads and helps your website show up on Google. About $24 to $44 a month, billed by that service.</div><a class="btn dark buy" data-plan="pro" href="#plans">Get Dealer Pro</a></div></div>
-<div class="sticker best"><div class="stk"><span>COMPLETE</span><span>Most popular: buying + leads</span></div><div class="stbody"><div class="price">$69<small>one time</small></div><ul><li>Everything in Dealer Pro</li><li>Auction buyer with max bid math</li><li>Skips check engine lights, bad transmissions and odometer problems</li><li>Works with vAuto, AccuTrade, Black Book and others</li><li>Free kit updates for 12 months</li></ul><div style="background:var(--soft);border-radius:8px;padding:12px 14px;margin:0 0 18px;font-size:14px"><b style="display:block;margin-bottom:4px">Optional add-on guide included</b>Set up an AI team that answers your phones 24/7, replies to your inbox, posts to your Facebook page automatically, finds new leads and helps your website show up on Google. About $24 to $44 a month, billed by that service.</div><a class="btn buy" data-plan="complete" href="#plans">Get Complete</a></div></div>
+<div class="plan"><h3>Complete</h3><div class="price">$69<small>one time</small></div><p>Auction Buyer plus lead follow-up: text conversations, CRM autopilot and the 30-day follow-up. The best value.</p><a class="btn buy gr" data-plan="complete" href="#pricing">Buy Complete</a></div>
+<div class="plan"><h3>Dealer Pro</h3><div class="price">$49<small>one time</small></div><p>Lead follow-up only: text conversations, CRM autopilot and the 30-day follow-up.</p><a class="btn ink gr" data-plan="pro" href="#pricing">Buy Dealer Pro</a></div>
+<div class="plan"><h3>Starter</h3><div class="price">$29<small>one time</small></div><p>Answer every new lead fast, check your inventory and keep the text conversation going.</p><a class="btn ink gr" data-plan="starter" href="#pricing">Buy Starter</a></div>
 </div>
-<div class="need" style="border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:18px 20px"><p style="margin:0 0 8px;color:var(--ink);font-weight:700">Monthly costs from other companies (not from us)</p><p style="margin:0 0 10px">The kit is a one-time purchase that shows you how to set up and run these tools. It doesn't include them. You pay each company directly, and their prices can change:</p><ul style="margin:0 0 10px;padding-left:20px"><li>AI assistant, required: about $20 a month. Heavy daily use may need a higher plan.</li><li>AI phone, inbox and social media service, optional: about $24 to $44 a month.</li><li>Tools you likely already pay for: your web-based CRM, auction memberships, appraisal tool (vAuto, AccuTrade, Black Book and others) and history reports (Carfax or AutoCheck).</li></ul><p style="margin:0">You'll need a computer with Google Chrome. Universal Ventures is not affiliated with these companies and may earn commissions from partner links.</p></div>
-</div>
-</section>
+<p class="costs">You'll also need Claude Pro, about $20 a month, billed by Anthropic, and Google Chrome on a computer. Marblism is optional, about $24 to $44 a month, billed by Marblism. Your auction, appraisal and history report accounts stay the same.</p>
+</div></section>
 
-<section class="band" id="faq">
-<div class="wrap faq">
-<div><h2>Questions</h2><p style="color:var(--mute)">Still stuck? Email <a href="mailto:universalventures62@gmail.com">universalventures62@gmail.com</a> and we'll get back to you.</p></div>
+<section class="pad" id="faq" style="padding-top:0"><div class="wrap faq">
+<div><h2>Questions</h2><p style="color:var(--mute)">Email <a href="mailto:universalventures62@gmail.com">universalventures62@gmail.com</a> and we'll answer.</p></div>
 <div>
-<details><summary>Will it work with my CRM?</summary><p>If you log into your CRM in Google Chrome, it should work. The assistant reads the screen and types in the boxes the same way a person would. If your CRM is a program installed on the computer, the lead reply prompts still work; you copy and paste instead. Check your CRM's terms of use before letting an AI assistant work in it.</p></details>
-<details><summary>Does the AI send messages on its own?</summary><p>No. Every prompt tells the assistant to stop and show you the draft. Your team says send, change it, or skip.</p></details>
-<details><summary>Is this meant to replace my internet team?</summary><p>It's built to make them faster. They handle the conversations and the people; the AI handles the typing, the reminders and the homework. How you staff your store is your call.</p></details>
-<details><summary>Does it negotiate price?</summary><p>No. It negotiates the visit, not the deal. It works around the customer's schedule and questions to get a set appointment, and leaves price and trade numbers to your desk.</p></details>
-<details><summary>Will it quote prices or promise financing?</summary><p>Only numbers you put in your store profile. The setup locks in rules: no unapproved prices, payments, rates or trade values, and no credit promises.</p></details>
-<details><summary>How accurate are the repair estimates?</summary><p>They're educated guesses from photos and condition reports, and they can be wrong. Every auction report says so. Inspect the car or get a mechanic's estimate before you bid. You set the rules and place every bid yourself.</p></details>
-<details><summary>What does it cost to run?</summary><p>The kit is a one-time purchase. The AI assistant it uses is a separate subscription, about $20 a month. The optional phone, inbox and Facebook service runs about $24 to $44 a month.</p></details>
-<details><summary>What if I can't get it working?</summary><p>Email universalventures62@gmail.com with a screenshot and we'll walk you through it.</p></details>
+<details><summary>Does it bid for me?</summary><p>No. It goes through the sale and gives you a list with a max bid for each car. You decide and you place every bid.</p></details>
+<details><summary>Which auctions does it work with?</summary><p>Any auction you can log into in Google Chrome. It reads the listing, photos and condition report on the screen the same way you would.</p></details>
+<details><summary>How accurate are the repair estimates?</summary><p>They're educated guesses from photos and condition reports, and they can be wrong. Every report says so. Inspect the car or get a mechanic's estimate before you bid.</p></details>
+<details><summary>What do I download?</summary><p>A Start Here page that opens in your web browser. You fill in your buy list once, and every sale day you click Copy and paste it into Claude. There's also a PDF guide.</p></details>
+<details><summary>What does it cost to run?</summary><p>The kit is a one-time purchase. Claude Pro is about $20 a month from Anthropic. Heavy daily use may need a higher plan.</p></details>
+<details><summary>Can I get a refund?</summary><p>Because it's an instant digital download, all sales are final. If you get stuck, email us and we'll help you get it working.</p></details>
 </div>
-</div>
-</section>
+</div></section>
 
-<section class="band dark">
-<div class="wrap cta">
-<h2 style="margin:0">Buy smarter at the auction. Starting with your next sale.</h2>
-<a class="btn" href="#plans">Get the kit, from $29</a>
-</div>
-</section>
+<section class="closer pad"><div class="wrap">
+<h2>Buy smarter at your next sale.</h2>
+<a class="btn ink gr" data-plan="auction" href="#pricing">Get Auction Buyer, $49</a>
+</div></section>
 
-<footer class="band">
-<div class="wrap">
-<p>© 2026 Universal Ventures LLC · AI Internet Sales Kit · Mechanicsville, MD · universalventures62@gmail.com · universalventuresllc.com</p>
-<p>Not made or endorsed by any AI, CRM or appraisal company. Universal Ventures may earn commissions from partner links in the kit. The day shown above is an example.</p>
-</div>
-</footer>
+<footer class="pad"><div class="wrap">
+<p>© 2026 Universal Ventures LLC · P.O. Box 135, Leonardtown, MD 20650 · <a href="mailto:universalventures62@gmail.com">universalventures62@gmail.com</a></p>
+<p>Claude is made by Anthropic. Marblism is a separate company. Universal Ventures isn't affiliated with or endorsed by either, and earns a commission when you sign up for Marblism through our link. The run list and conversation shown are examples with sample data.</p>
+</div></footer>
 
 <script>
 {
-// Paste each Gumroad version link here when the product is live.
 const BUY={starter:"https://ventureverse5.gumroad.com/l/borwdl?option=5XgJnTnZle4mC2KlvsnUnQ%3D%3D&wanted=true",pro:"https://ventureverse5.gumroad.com/l/borwdl?option=bT70lZ0gH1wJuDSNQ3aB_w%3D%3D&wanted=true",complete:"https://ventureverse5.gumroad.com/l/borwdl?option=OHHDOvVyKa_QSX8-7yQklQ%3D%3D&wanted=true",auction:"https://ventureverse5.gumroad.com/l/borwdl?option=Nq-74wGDs9o_b4amVf31Jw%3D%3D&wanted=true"};
-document.querySelectorAll('.buy').forEach(a=>{
-  const u=BUY[a.dataset.plan];
-  if(u){a.href=u}else{a.href="mailto:universalventures62@gmail.com?subject=AI%20Internet%20Sales%20Kit";a.textContent="Launching soon: email us"}
-});
-const evs=[...document.querySelectorAll('.ev')];
+document.querySelectorAll('.gr').forEach(a=>{const u=BUY[a.dataset.plan];if(u)a.href=u});
+
+/* run list demo (sample cars) */
+const CARS=[
+["2021 Toyota Tacoma TRD Off-Road","38,412 mi · grade 4.1","bid","Max $31,250"],
+["2019 Ford F-150 XLT","71,880 mi · grade 3.2","skip","Frame damage"],
+["2020 Honda CR-V EX","44,105 mi · grade 4.0","bid","Max $21,400"],
+["2018 Nissan Altima SV","96,210 mi · grade 3.0","skip","Over your miles"],
+["2022 Chevrolet Equinox LT","29,770 mi · grade 3.8","skip","Check engine light"],
+["2020 Jeep Grand Cherokee Ltd","52,330 mi · grade 3.6","skip","Trans slipping"],
+["2021 Ford Escape SE","33,048 mi · grade 4.2","bid","Max $18,900"],
+["2019 Ram 1500 Big Horn","64,500 mi · grade 3.5","skip","Odometer issue"],
+["2020 Toyota Camry SE","41,902 mi · grade 4.3","bid","Max $20,150"],
+["2017 Hyundai Tucson","88,016 mi · grade 2.9","skip","Below grade 3.5"],
+["2021 Honda Accord Sport","27,644 mi · grade 4.4","bid","Max $23,700"],
+["2019 Chevrolet Malibu LT","58,300 mi · grade 3.4","skip","Flood title"]];
+const rows=document.getElementById('rows'),btn=document.getElementById('scanBtn'),note=document.getElementById('laneNote');
+const tC=document.getElementById('tChecked'),tS=document.getElementById('tSkip'),tB=document.getElementById('tBid');
+function reset(){rows.innerHTML=CARS.map(c=>`<li class="row"><div class="car"><b>${c[0]}</b><span>${c[1]}</span></div><span class="tag">${c[3]}</span></li>`).join('');tC.textContent=tS.textContent=tB.textContent='0'}
+reset();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!reduce){
-  let i=0;
-  const play=()=>{evs.forEach((e,k)=>e.classList.toggle('wait',k>i));i=i>=evs.length-1?0:i+1;};
-  evs.forEach(e=>e.classList.add('wait'));
-  setTimeout(()=>{play();const timer=setInterval(play,1300);},400);
+let running=false;
+function count(el,to,ms){if(reduce){el.textContent=to;return}const from=+el.textContent,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/ms);el.textContent=Math.round(from+(to-from)*k);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+async function scan(){
+ if(running)return;running=true;reset();btn.disabled=true;btn.textContent='Scanning...';note.textContent='Checking photos, history, fees and comps...';
+ const els=[...rows.children];const step=reduce?0:380;let s=0,b=0;
+ for(let i=0;i<els.length;i++){
+  els[i].classList.add('scan');await new Promise(r=>setTimeout(r,step));
+  els[i].classList.remove('scan');els[i].classList.add(CARS[i][2]);
+  CARS[i][2]=='bid'?b++:s++;
+  count(tC,Math.round(312*(i+1)/els.length),step);count(tS,Math.round(294*s/7),step);count(tB,Math.round(18*b/5),step);
+ }
+ tC.textContent=312;tS.textContent=294;tB.textContent=18;
+ note.textContent='Done in about 10 minutes on a real sale. 18 cars worth bidding, math shown on each.';
+ btn.disabled=false;btn.textContent='Scan again';running=false;
 }
+btn.addEventListener('click',scan);
+document.getElementById('heroScan').addEventListener('click',()=>{document.getElementById('demo').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});setTimeout(scan,reduce?0:500)});
+
+/* max bid calculator */
+const ids=['Retail','Recon','Trans','Fee','Gross'];
+const val=id=>+(document.getElementById('c'+id).value.replace(/[^0-9.]/g,''))||0;
+const fmt=n=>(n<0?'-':'')+'$'+Math.abs(Math.round(n)).toLocaleString('en-US');
+function calc(){
+ const v=Object.fromEntries(ids.map(i=>[i,val(i)]));
+ document.getElementById('rRetail').textContent=fmt(v.Retail);
+ ['Recon','Trans','Fee','Gross'].forEach(i=>document.getElementById('r'+i).textContent='- '+fmt(v[i]));
+ document.getElementById('rMax').textContent=fmt(v.Retail-v.Recon-v.Trans-v.Fee-v.Gross);
+}
+ids.forEach(i=>{const e=document.getElementById('c'+i);e.addEventListener('input',calc);e.addEventListener('blur',()=>{const n=val(i);e.value=n?n.toLocaleString('en-US'):''})});
+calc();
 }
 </script>
-
+<script src="https://gumroad.com/js/gumroad.js"></script>
 </body>
 </html>
