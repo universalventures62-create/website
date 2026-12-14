@@ -106,6 +106,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .result td:last-child{text-align:right}
 .result .minus td{color:var(--asphmute)}
 .maxbid{margin-top:auto;padding-top:22px}
+.src{color:#2f6f4a!important;font-weight:600!important}
+.inputs label.work .money{border-color:var(--bid);box-shadow:0 0 0 3px #138a4f33}
 .maxbid small{display:block;color:var(--asphmute);font-size:14px}
 .maxbid strong{display:inline-block;font:800 clamp(56px,7vw,80px)/1 "Barlow Condensed",sans-serif;color:var(--ink);background:var(--pencil);padding:6px 16px 2px;border-radius:4px;transform:rotate(-1.5deg);margin-top:8px}
 .maxbid p{margin:16px 0 0;font-size:14px;color:var(--asphmute)}
@@ -155,6 +157,10 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .plan{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column}
 .plan .price{font-size:52px}
 .plan p{color:var(--mute);font-size:15px;flex:1;margin:12px 0 20px}
+.club{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--asph);color:var(--white);border-radius:10px;padding:30px;margin-top:16px}
+.club p{color:var(--asphmute);margin:8px 0 0}
+.clubbuy{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+@media(max-width:960px){.club{grid-template-columns:minmax(0,1fr)}}
 .costs{margin-top:22px;font-size:15px;color:var(--mute);max-width:60em}
 
 /* faq */
@@ -202,7 +208,7 @@ footer a{color:var(--white)}
 <header class="hero pad" id="top"><div class="wrap">
 <div>
 <h1>Know your max bid before the car hits the lane.</h1>
-<p class="lede">AI goes through the whole run list, about <b>300 cars in 10 minutes</b>. It throws out the junk, reads the photos and condition reports, estimates repairs, runs history and local comps, and gives you a <b>max bid on every car worth buying</b>. You place the bids.</p>
+<p class="lede">AI goes through the whole run list, about <b>300 cars in 10 minutes</b>. It throws out the junk, reads the photos and condition reports, estimates repairs, pulls the Carfax, works out transport and auction fees, checks local comps and gives you a <b>max bid on every car worth buying</b>. You place the bids.</p>
 <div class="acts">
 <a class="btn buy gr" data-plan="auction" href="#pricing">Get Auction Buyer, $49</a>
 <button class="btn line" id="heroScan" type="button" style="color:var(--white)">Watch it scan</button>
@@ -231,31 +237,32 @@ footer a{color:var(--white)}
 <div><h3>Your deal breakers</h3><p>Tick the boxes: no damage or accidents, no rollbacks, no mileage discrepancies, no transmission problems, no salvage titles, no flood. Anything that breaks a rule gets thrown out.</p></div>
 <div><h3>Carfax or AutoCheck</h3><p>Pulls the history report on every car and checks owners, accidents, title brands and odometer readings.</p></div>
 <div><h3>Your appraisal tool</h3><p>Opens vAuto, AccuTrade, MMR or whatever you use, enters the VIN and miles, and adds recon, transport and auction fees.</p></div>
-<div><h3>Local comps</h3><p>Pulls retail comps within 150 miles and shows the max bid math line by line.</p></div>
+<div><h3>Transport, fees and comps</h3><p>Gets the transport quote to your ZIP, looks up the auction's buyer fees, pulls retail comps within 150 miles and shows the max bid math line by line.</p></div>
 </div>
 </div></section>
 
 <section class="pad" id="calculator" style="padding-top:0"><div class="wrap">
-<h2>Max bid calculator</h2>
-<p class="lede">This is the math the AI runs on every car. Try it with one of yours.</p>
+<h2>The AI does the math for you</h2>
+<p class="lede">On every car it pulls retail comps near you, reads the photos for repairs, gets the transport quote to your ZIP, looks up the auction's buyer fees and takes out your profit. Press the button to watch it work one car, or type in your own numbers.</p>
+<button class="btn ink" id="aiFill" type="button" style="margin-top:8px">Watch the AI fill it in</button>
 <div class="calc">
 <div class="inputs">
-<label for="cRetail"><span>Retail price<small>What it sells for on your lot</small></span><span class="money"><span>$</span><input id="cRetail" inputmode="numeric" value="31,900"></span></label>
-<label for="cRecon"><span>Repairs<small>Parts and labor to get it front-line ready</small></span><span class="money"><span>$</span><input id="cRecon" inputmode="numeric" value="1,200"></span></label>
-<label for="cTrans"><span>Transport</span><span class="money"><span>$</span><input id="cTrans" inputmode="numeric" value="300"></span></label>
-<label for="cFee"><span>Auction buy fee</span><span class="money"><span>$</span><input id="cFee" inputmode="numeric" value="450"></span></label>
-<label for="cGross"><span>Profit you want<small>Front-end gross per car</small></span><span class="money"><span>$</span><input id="cGross" inputmode="numeric" value="2,500"></span></label>
+<label for="cRetail"><span>Retail price<small class="src">AI: retail comps within 150 miles</small></span><span class="money"><span>$</span><input id="cRetail" inputmode="numeric" value="31,900"></span></label>
+<label for="cRecon"><span>Repairs<small class="src">AI: from the photos and condition report</small></span><span class="money"><span>$</span><input id="cRecon" inputmode="numeric" value="1,200"></span></label>
+<label for="cTrans"><span>Transport<small class="src">AI: auction quote to your ZIP</small></span><span class="money"><span>$</span><input id="cTrans" inputmode="numeric" value="300"></span></label>
+<label for="cFee"><span>Auction fees<small class="src">AI: the auction's buyer fee schedule</small></span><span class="money"><span>$</span><input id="cFee" inputmode="numeric" value="450"></span></label>
+<label for="cGross"><span>Profit you want<small class="src">You set this once</small></span><span class="money"><span>$</span><input id="cGross" inputmode="numeric" value="2,500"></span></label>
 </div>
 <div class="result" aria-live="polite">
 <table>
 <tr><td>Retail price</td><td id="rRetail">$31,900</td></tr>
 <tr class="minus"><td>Repairs</td><td id="rRecon">- $1,200</td></tr>
 <tr class="minus"><td>Transport</td><td id="rTrans">- $300</td></tr>
-<tr class="minus"><td>Auction buy fee</td><td id="rFee">- $450</td></tr>
+<tr class="minus"><td>Auction fees</td><td id="rFee">- $450</td></tr>
 <tr class="minus"><td>Profit you want</td><td id="rGross">- $2,500</td></tr>
 </table>
 <div class="maxbid"><small>Don't bid over</small><strong class="num" id="rMax">$27,450</strong>
-<p>The kit does this for every car on the sale, with real comps and repair estimates from the photos.</p></div>
+<p id="aiNote">The kit does this for every car on the sale. You never touch a calculator.</p></div>
 </div>
 </div>
 </div></section>
@@ -308,7 +315,7 @@ footer a{color:var(--white)}
 
 <section class="pad" id="pricing"><div class="wrap">
 <h2>Pricing</h2>
-<p class="lede">Pay once and download right away. Start with the Auction Buyer, or get Complete for buying plus lead follow-up.</p>
+<p class="lede">Pay once and download right away, or join the Dealer AI Club for every tool and monthly updates.</p>
 <div class="feature">
 <div class="l">
 <h3 style="font-size:34px">Auction Buyer</h3>
@@ -326,6 +333,11 @@ footer a{color:var(--white)}
 <span style="font-size:14px">Instant download after checkout</span>
 </div>
 </div>
+<div class="club">
+<div><h3 style="font-size:34px">Dealer AI Club</h3>
+<p>Every tool we make, kept up to date. The Auction Buyer and all the lead follow-up tools, plus new tools every month, updates when auction sites and appraisal tools change, and priority email help. Cancel anytime.</p></div>
+<div class="clubbuy"><div class="price">$19<small>a month</small></div><a class="btn buy gr" data-plan="club" href="#pricing">Join the club</a></div>
+</div>
 <div class="plans">
 <div class="plan"><h3>Complete</h3><div class="price">$69<small>one time</small></div><p>Auction Buyer plus lead follow-up: text conversations, CRM autopilot and the 30-day follow-up. The best value.</p><a class="btn buy gr" data-plan="complete" href="#pricing">Buy Complete</a></div>
 <div class="plan"><h3>Dealer Pro</h3><div class="price">$49<small>one time</small></div><p>Lead follow-up only: text conversations, CRM autopilot and the 30-day follow-up.</p><a class="btn ink gr" data-plan="pro" href="#pricing">Buy Dealer Pro</a></div>
@@ -342,6 +354,7 @@ footer a{color:var(--white)}
 <details><summary>How accurate are the repair estimates?</summary><p>They're educated guesses from photos and condition reports, and they can be wrong. Every report says so. Inspect the car or get a mechanic's estimate before you bid.</p></details>
 <details><summary>What do I download?</summary><p>A Start Here page that opens in your web browser. You fill in your buy list once, and every sale day you click Copy and paste it into the AI. There's also a PDF guide.</p></details>
 <details><summary>What does it cost to run?</summary><p>The kit is a one-time purchase. The AI assistant's Pro plan is about $20 a month, billed by the company that makes it. Heavy daily use may need a higher plan.</p></details>
+<details><summary>What do I get with the Dealer AI Club?</summary><p>Everything in Complete, plus every new tool we release, updated versions when auction sites, appraisal tools or the AI change, and priority email help. It's $19 a month and you can cancel anytime.</p></details>
 <details><summary>Can I get a refund?</summary><p>Because it's an instant digital download, all sales are final. If you get stuck, email us and we'll help you get it working.</p></details>
 </div>
 </div></section>
@@ -358,7 +371,7 @@ footer a{color:var(--white)}
 
 <script>
 {
-const BUY={starter:"https://ventureverse5.gumroad.com/l/borwdl?option=5XgJnTnZle4mC2KlvsnUnQ%3D%3D&wanted=true",pro:"https://ventureverse5.gumroad.com/l/borwdl?option=bT70lZ0gH1wJuDSNQ3aB_w%3D%3D&wanted=true",complete:"https://ventureverse5.gumroad.com/l/borwdl?option=OHHDOvVyKa_QSX8-7yQklQ%3D%3D&wanted=true",auction:"https://ventureverse5.gumroad.com/l/borwdl?option=Nq-74wGDs9o_b4amVf31Jw%3D%3D&wanted=true"};
+const BUY={starter:"https://ventureverse5.gumroad.com/l/borwdl?option=5XgJnTnZle4mC2KlvsnUnQ%3D%3D&wanted=true",pro:"https://ventureverse5.gumroad.com/l/borwdl?option=bT70lZ0gH1wJuDSNQ3aB_w%3D%3D&wanted=true",complete:"https://ventureverse5.gumroad.com/l/borwdl?option=OHHDOvVyKa_QSX8-7yQklQ%3D%3D&wanted=true",auction:"https://ventureverse5.gumroad.com/l/borwdl?option=Nq-74wGDs9o_b4amVf31Jw%3D%3D&wanted=true",club:"https://ventureverse5.gumroad.com/l/dealerclub?wanted=true"};
 document.querySelectorAll('.gr').forEach(a=>{const u=BUY[a.dataset.plan];if(u)a.href=u});
 
 /* run list demo (sample cars) */
@@ -410,6 +423,16 @@ function calc(){
 }
 ids.forEach(i=>{const e=document.getElementById('c'+i);e.addEventListener('input',calc);e.addEventListener('blur',()=>{const n=val(i);e.value=n?n.toLocaleString('en-US'):''})});
 calc();
+
+const SAMPLE={Retail:[31900,"AI: 12 retail comps within 150 miles"],Recon:[1150,"AI: scuffed bumper and 2 tires, from 34 photos"],Trans:[318,"AI: auction quote, 212 miles to your ZIP"],Fee:[485,"AI: buy fee at this price, plus internet fee"],Gross:[2500,"Your setting"]};
+document.getElementById('aiFill').addEventListener('click',async function(){
+ this.disabled=true;const note=document.getElementById('aiNote');
+ for(const k of ids){const e=document.getElementById('c'+k);e.value='';}calc();
+ for(const k of ids){const e=document.getElementById('c'+k),lab=e.closest('label'),src=lab.querySelector('.src');const[t,msg]=SAMPLE[k];
+  lab.classList.add('work');src.textContent='Working...';note.textContent='Working on '+lab.querySelector('span').firstChild.textContent.trim().toLowerCase()+'...';
+  const steps=reduce?1:14;for(let i=1;i<=steps;i++){e.value=Math.round(t*i/steps).toLocaleString('en-US');calc();await new Promise(r=>setTimeout(r,reduce?0:45));}
+  src.textContent=msg;lab.classList.remove('work');await new Promise(r=>setTimeout(r,reduce?0:250));}
+ note.textContent='Done. The kit does this for every car on the sale, and you never touch a calculator.';this.disabled=false;this.textContent='Watch it again';});
 }
 </script>
 <script src="https://gumroad.com/js/gumroad.js"></script>
