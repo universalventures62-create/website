@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Sales Kit - Auction Buyer - Start Here</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#101418;background:#f3f5f7}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+.top{background:#101418;color:#fff;border-radius:14px;padding:26px 26px 22px;margin-bottom:18px}
+.tag{display:inline-block;background:#ffd84a;color:#101418;font-weight:800;font-size:13px;padding:3px 10px;border-radius:20px}
+h1{font-size:34px;line-height:1.1;margin:10px 0 8px}.top p{margin:0;color:#c9d3dc}
+.card{background:#fff;border:1px solid #dfe4ea;border-radius:14px;padding:22px;margin-bottom:16px}
+h2{margin:0 0 6px;font-size:22px;display:flex;align-items:center;gap:12px}
+.n{flex:none;width:38px;height:38px;border-radius:50%;background:#101418;color:#fff;display:grid;place-items:center;font-size:18px}
+.card p{margin:4px 0 14px;color:#38434e}
+a.big,button.big{display:inline-block;border:0;cursor:pointer;background:#101418;color:#fff;text-decoration:none;font:700 18px/1 inherit;font-family:inherit;padding:16px 24px;border-radius:10px;margin:0 8px 8px 0}
+button.go{background:#16a34a;font-size:21px;padding:20px 30px;width:100%}
+button.go.done{background:#0b7a35}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-weight:700;font-size:14px}
+input{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;border:1px solid #c5cdd6;border-radius:8px;margin-top:4px}
+.full{grid-column:1/-1}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rules label{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px;background:#f6f8fa;border:1px solid #dfe4ea;border-radius:8px;padding:10px 12px;cursor:pointer}.rules input{width:20px;height:20px;margin:0;accent-color:#16a34a}
+@media(max-width:600px){.rules{grid-template-columns:1fr}}
+.how{background:#fff8d6;border:1px solid #f1dc7a;border-radius:10px;padding:14px 16px;margin-top:12px;font-size:16px}
+.how ol{margin:6px 0 0;padding-left:22px}.how li{margin:3px 0}
+kbd{background:#101418;color:#fff;border-radius:5px;padding:1px 7px;font-size:14px}
+details{margin-top:10px}summary{cursor:pointer;color:#566270;font-size:15px}
+pre{white-space:pre-wrap;background:#0f1720;color:#e8edf2;border-radius:10px;padding:14px;font:13px/1.45 Menlo,Consolas,monospace;max-height:320px;overflow:auto}
+.tips{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tips div{background:#f6f8fa;border-radius:10px;padding:12px;font-size:15px}.tips b{display:block}
+.small{font-size:13px;color:#6b7682;text-align:center;margin-top:20px}
+@media(max-width:600px){.grid,.tips{grid-template-columns:1fr}h1{font-size:28px}}
+
+textarea{width:100%;font:15px/1.45 inherit;font-family:inherit;padding:11px 12px;border:1px solid #c5cdd6;border-radius:8px;margin:4px 0 12px;resize:vertical}
+label small{display:block;font-weight:400;color:#6b7682;font-size:12px}
+h3{margin:20px 0 8px;font-size:18px}
+.note{font-size:14px;color:#566270;margin-top:6px}
+.step{display:none}.step.on{display:block}
+.prog{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-size:14px;color:#566270;font-weight:700}.bar{flex:1;height:8px;background:#dfe4ea;border-radius:8px;overflow:hidden}.bar span{display:block;height:100%;width:0;background:#16a34a;transition:width .3s}
+.navb{display:flex;justify-content:space-between;gap:12px}.navb .big{margin:0}.ghost{background:#fff!important;color:#101418!important;border:1px solid #c5cdd6!important}#next{width:auto}
+.list{margin:0 0 14px;padding-left:22px;color:#38434e}.list li{margin:4px 0}
+.job{border:1px solid #dfe4ea;border-radius:12px;padding:16px;margin:12px 0;background:#f6f8fa}.job h3{margin:0 0 4px}.job p{margin:0 0 12px}.job .big{margin:0}
+.card.done{background:#ecfdf3;border-color:#a7e3bf}
+.radio{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:15px;margin:8px 0}.radio input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:#16a34a}
+.trouble{display:inline-block;margin-top:8px;font-size:13px;color:#566270}
+.ok{color:#16a34a;font-weight:700;font-size:14px;margin-left:8px}
+</style></head><body><div class="wrap">
+<div class="top"><span class="tag">AUCTION BUYER</span>
+<h1>Set up in a few minutes</h1>
+<p>Type in what you buy once. Then one button sends the AI to your auction to throw out the junk, pull history, work out transport and fees, check comps and give you a max bid on every car. No copying and pasting: every button opens the AI with the job ready to go.</p></div>
+<div class="prog"><div class="bar"><span id="bar"></span></div><span id="stepTxt"></span></div>
+<div class="step" data-step="0"><section class="card "><h2><span class="n">1</span>Install the AI app</h2><p>The AI app does all the work. It has its own web browser built in, so there's nothing to add to Chrome.</p>
+<ol class="list"><li>Click <b>Install the AI app</b>, then open the downloaded file. It installs like any program.</li><li>Open the app and make an account with your email.</li><li>Pick the <b>Pro plan</b> (about $20 a month). The app needs it to use the web.</li></ol>
+<a class="big go" href="https://claude.ai/download" target="_blank" rel="noopener">Install the AI app</a>
+<a class="big ghost" href="https://claude.ai/upgrade" target="_blank" rel="noopener">Pick the Pro plan</a></section></div><div class="step" data-step="1"><section class="card "><h2><span class="n">2</span>Your store</h2><p>Fill this in once. It saves on this computer and goes into every job automatically.</p>
+<div class="grid"><label>Store name<input data-f="store" placeholder="Smith Auto Sales"></label><label>Store ZIP code<input data-f="zip" placeholder="20650"></label><label class="full">City and state<input data-f="city" placeholder="Leonardtown, MD"></label></div></section></div><div class="step" data-step="2"><section class="card "><h2><span class="n">3</span>What you buy</h2><p>Fill this in once. Leave any box blank and the AI uses no limit.</p>
+<div class="grid">
+<label class="full">Makes and models you buy<input data-f="models" placeholder="Toyota Tacoma, Honda CR-V, Ford F-150"></label>
+<label>Years<input data-f="years" placeholder="2018 to 2023"></label><label>Max miles<input data-f="miles" placeholder="90,000"></label>
+<label>Lowest condition grade<input data-f="grade" placeholder="3.5"></label><label>Profit you want per car<input data-f="gross" placeholder="$2,500"></label>
+<label>Shop labor rate<input data-f="labor" placeholder="$95 an hour"></label><label>Your appraisal tool<input data-f="tool" placeholder="vAuto, AccuTrade, MMR, KBB..."></label>
+<label>Your history reports<input data-f="history" placeholder="Carfax or AutoCheck"></label><label>Anything else you skip<input data-f="other" placeholder="no rental fleet, no diesel"></label>
+<label class="full">Your auction websites<small>The ones you're a member of, like Manheim, OPENLANE, ACV or America's Auto Auction</small><input data-f="auction" placeholder="https://www.manheim.com, https://www.openlane.com"></label>
+<div class="full"><b style="font-size:14px">Transport</b>
+<label class="radio"><input type="radio" name="tmode" value="auction" checked> Use the transport price the auction shows. If it doesn't show one, use my standard rate.</label>
+<label class="radio"><input type="radio" name="tmode" value="standard"> Always use my standard rate.</label>
+<input data-f="transport" placeholder="My standard rate, like $1.50 a mile, $150 minimum, or $300 flat"></div>
+<label class="full">Buyer fees<small>The AI looks up your actual buyer fee in your auction account at the bid price. Only fill this in to override it.</small><input data-f="fee" placeholder="Leave blank to let the AI look it up"></label>
+</div>
+<h3>Skip any car with:</h3><div class="rules"><label><input type="checkbox" class="rule" data-r="Any damage: frame or structural damage, or an accident or damage reported in the history report" checked> Any damage or accident</label><label><input type="checkbox" class="rule" data-r="Odometer rollback" checked> Odometer rollbacks</label><label><input type="checkbox" class="rule" data-r="Mileage discrepancy or not-actual-miles (TMU) in the history report or announcements" checked> Mileage discrepancies</label><label><input type="checkbox" class="rule" data-r="Transmission problems announced or noted in the condition report" checked> Transmission problems</label><label><input type="checkbox" class="rule" data-r="Salvage, rebuilt, junk or branded title" checked> Salvage or branded titles</label><label><input type="checkbox" class="rule" data-r="Flood or water damage" checked> Flood damage</label><label><input type="checkbox" class="rule" data-r="Check engine light, or an engine or check engine announcement" checked> Check engine or engine problems</label><label><input type="checkbox" class="rule" data-r="More than 2 previous owners"> More than 2 owners</label></div></section></div><div class="step" data-step="3"><section class="card "><h2><span class="n">4</span>Log in to your sites</h2><p>Two buttons. Each one opens the AI app with your message already typed in. Just press <kbd>Enter</kbd> in the app.</p>
+<div class="job"><h3>1. Test it</h3><p>The app should open and say it's connected to your store.</p><button class="big go" data-tool="test">Test the AI app</button></div>
+<div class="job"><h3>2. Log into your sites</h3><p>The AI opens your auction, history report and appraisal sites in its browser one at a time. Log in to each one yourself. It never sees or saves your passwords, and you stay logged in for next time.</p><button class="big go" data-tool="login">Log into my sites</button></div>
+<p class="note">If your browser asks to open the AI app, click <b>Open</b> and tick "Always allow" so it doesn't ask again.</p></section></div><div class="step" data-step="4"><section class="card done"><h2><span class="n">✓</span>You're all set</h2><p>Click a button any time. The AI app opens with the whole job ready. Press <kbd>Enter</kbd> and it does the rest. Nothing is ever bid or sent without your OK.</p><div class="job"><h3>Scan my auctions</h3><p>Goes through every sale, throws out the junk, pulls history, works out transport and fees, checks comps and gives you a max bid on every car.</p><button class="big go" data-tool="auction">Start scanning my auctions</button></div>
+<p class="note">Want it to run on its own? In the app, after a job finishes, type "run this every Tuesday and Thursday at 6:30 AM".</p></section><section class="card "><h2><span class="n">+</span>Optional: AI for your phones, inbox and Facebook</h2><p>Add an AI receptionist that answers calls 24/7, an inbox assistant that replies to email, and a social media manager that posts your inventory to Facebook. About $24 to $44 a month, billed by that company.</p>
+<a class="big" href="https://marblism.com?via=dealerkit" target="_blank" rel="noopener">See the phone and Facebook AI</a></section><section class="card"><h2><span class="n">?</span>Quick tips</h2><div class="tips">
+<div><b>Don't use voice mode.</b>It burns through your plan fast. Tap the microphone, talk, then tap the check mark instead.</div>
+<div><b>One job per chat.</b>Each button starts a fresh chat, which keeps your plan going longer.</div>
+<div><b>It stopped partway?</b>Type "keep going". On a busy day, ask for 50 cars or 10 leads at a time.</div>
+<div><b>It asks you to log in?</b>Log in yourself in the AI's browser. It never needs your password.</div>
+<div><b>You approve everything.</b>The AI drafts and reports. You send, and you place every bid.</div>
+<div><b>Check your usage.</b>In the AI app, Settings then Usage shows how much of your plan is left.</div>
+</div><p style="margin-top:14px">Stuck? Email <a href="mailto:universalventures62@gmail.com">universalventures62@gmail.com</a> with a screenshot and we'll walk you through it.</p></section></div>
+<div class="navb"><button class="big ghost" id="back">Back</button><button class="big go" id="next">Next</button></div>
+<p class="small"><a href="#" id="restart">Start setup over</a></p>
+<p class="small">Universal Ventures LLC · universalventuresllc.com · Runs on Claude, made by Anthropic. Universal Ventures isn't affiliated with or endorsed by Anthropic or Marblism, and earns a commission from the Marblism link.</p>
+</div>
+<script>const HAS_AUCTION=true,HAS_LEADS=false,APPSTEP=1;
+function AUCTION(){return `Act as my used-car buyer's assistant for ${v("store")}. You do all the research and math in your browser. I only place the bids. Do not bid, watch or buy anything; only report back.
+
+Start by opening my auction sites (${auctions()}) and find the sales coming up in the next 2 days. Do every auction I listed. If a site asks me to log in, stop and wait for me.
+
+My tools:
+- Appraisal tool: ${v("tool")}
+- History report: ${v("history")}
+
+My buy list:
+- Years: ${v("years")}
+- Makes and models: ${v("models")}
+- Max miles: ${v("miles")}
+- Condition grade: ${v("grade")==="any"?"any":v("grade")+" or better"}
+${rules()}
+- Other vehicles I don't want: ${v("other")}
+
+My numbers:
+- My dealership ZIP code: ${v("zip")}
+- Transport: ${tmode()==="standard"?"always use my standard rate: "+v("transport"):"use the auction's transport price when it shows one; otherwise my standard rate: "+v("transport")}
+- Buyer fees: ${v("fee")||"look them up in my auction account"}
+- Shop labor rate: ${v("labor")}
+- Target front-end gross per car: ${v("gross")}
+
+Work fast: go through every listing that matches my buy list (up to 300), skipping the ones that break my rules as soon as you see why.
+
+For each car that's left:
+1. Photos and condition report: look through every photo, read the condition report and announcements. List the damage and estimate the cost to repair (parts + labor at my labor rate), and say how sure you are.
+2. History report: run the VIN in ${v("history")}. Check owners, accidents, damage, title brands, odometer readings and mileage. Throw the car out if it breaks any of my skip rules.
+3. Transport: find where the car is. ${tmode()==="standard"?"Use my standard transport rate from the distance between the car and my ZIP.":"If the auction shows a transport price or quote to my ZIP for this car, use it. Otherwise work out the driving distance from the car to my ZIP and apply my standard rate."}
+4. Buyer fees: I'm logged into my auction account. Look up MY buyer fees there, on the car's listing, my account's fee schedule or the purchase estimate, and work out the fee at your max bid price. Include every buyer-side fee it shows: buy fee, internet or simulcast fee, proxy or gate fee, title or document fee. Say where you found it.${v("fee")?" Use my buyer fee instead: "+v("fee"):""}
+5. Appraisal tool: open ${v("tool")}, enter the VIN and miles, and pull its values. If it has fields for reconditioning, transport and auction fees, fill them in with your numbers.
+6. Local comps: pull retail comps for the same year, make, model, trim and similar miles within 150 miles of my ZIP.
+7. Max bid: expected retail price - repair estimate - transport - auction fees - target gross. Show the math line by line.
+
+Give me a table sorted by best deal: year, make, model, trim, miles, grade, location, repair estimate, transport, auction fees, history flags, retail comp, max bid, link. Flag anything I should look at in person or skip.
+
+End every report with this line: "Repair estimates are AI guesses from photos and condition reports and can be wrong. Inspect or get a mechanic's estimate before you bid."`}
+
+const D={store:"my store",zip:"[my ZIP]",city:"",site:"",crm:"",hours:"",phone:"",staff:"",tone:"friendly and casual",prices:"Never quote a price, payment, rate or trade value that isn't on our website.",never:"Never promise credit approval.",models:"any make and model",years:"any year",miles:"no limit",grade:"any",gross:"$2,500",labor:"$95 an hour",tool:"the one I'm logged into",history:"Carfax or AutoCheck, whichever I'm logged into",other:"none",auction:"",transport:"$1.50 a mile, $150 minimum",fee:""};
+const fields={};document.querySelectorAll("[data-f]").forEach(e=>{const k=e.dataset.f;fields[k]=e;try{const s=localStorage.getItem("uvk_"+k);if(s)e.value=s}catch(x){}e.addEventListener("input",()=>{try{localStorage.setItem("uvk_"+k,e.value)}catch(x){}})});
+const v=k=>{const e=fields[k];return (e&&e.value.trim())||D[k]};
+document.querySelectorAll(".rule").forEach((c,i)=>{try{const s=localStorage.getItem("uvk_rule"+i);if(s!==null)c.checked=s==="1"}catch(x){}c.addEventListener("change",()=>{try{localStorage.setItem("uvk_rule"+i,c.checked?"1":"0")}catch(x){}})});
+document.querySelectorAll('input[name="tmode"]').forEach(r=>{try{const s=localStorage.getItem("uvk_tmode");if(s)r.checked=r.value===s}catch(x){}r.addEventListener("change",()=>{try{localStorage.setItem("uvk_tmode",r.value)}catch(x){}})});
+const tmode=()=>{const r=document.querySelector('input[name="tmode"]:checked');return r?r.value:"auction"};
+const rules=()=>{const r=[...document.querySelectorAll(".rule")].filter(c=>c.checked).map(c=>"- Skip anything with: "+c.dataset.r);return r.length?r.join("\n"):"- No automatic skip rules; flag anything that worries you."};
+const auctions=()=>v("auction")||"the auction sites I'm logged into";
+const profile=()=>`STORE PROFILE
+- Store: ${v("store")}${v("city")?", "+v("city"):""} (ZIP ${v("zip")})
+- Inventory page: ${v("site")||"[not given]"}
+- CRM: ${v("crm")||"[not given]"}
+- Sales hours: ${v("hours")||"[ask me]"}
+- Store phone for customers: ${v("phone")||"[not given]"}
+- Who takes appointments: ${v("staff")||"[ask me]"}
+- Tone: ${v("tone")}
+- What we may say about price: ${v("prices")}
+- Never: ${v("never")}
+Rules for every message: never negotiate price, negotiate the visit; never promise credit approval; only text customers who opted in; every message is a draft until I approve it; the goal of every reply is a set appointment with a day and time.`;
+const SAFE=`\n\nUse the browser to do this. Stop and ask me to log in if a site needs it. Never type my passwords, never press send, submit, bid or buy without my OK.`;
+const JOBS={
+ test:()=>`Hi! I just set up the Universal Ventures dealer kit for ${v("store")}. Reply with one short line: "Connected and ready to work for ${v("store")}." Then tell me in one more line that the next step is to click "Log into my sites" in the kit.`,
+ login:()=>`I'm setting you up to work for ${v("store")}. In your browser, open each of these sites one at a time and wait for me to log in before moving to the next. Don't type any passwords yourself.
+${[HAS_AUCTION?("- My auction sites: "+auctions()):"",HAS_AUCTION?("- My history report site: "+v("history")):"",HAS_AUCTION&&v("tool")!==D.tool?("- My appraisal tool: "+v("tool")):"",HAS_LEADS?("- My CRM: "+(v("crm")||"[ask me for the address]")):"",HAS_LEADS?("- My inventory page: "+(v("site")||"[ask me for the address]")):""].filter(Boolean).join("\n")}
+When every site is open and logged in, tell me "All set. Go back to the kit and click a job button."`,
+ auction:()=>AUCTION(),
+ leads:()=>profile()+`\n\nJOB: Answer my new internet leads.\n1. Open my CRM (${v("crm")||"ask me for the address"}) and find every internet lead from the last 24 hours that hasn't had a reply.\n2. For each one, read what the customer asked and which vehicle. Open my inventory page (${v("site")||"ask me"}) and confirm the vehicle is in stock, with year, make, model, trim, miles and price. If it's gone or they asked for a type of vehicle, find the 2 or 3 closest matches we have.\n3. Draft a text (under 300 characters, only if they agreed to texts) and an email (under 120 words) that answer their question and offer two specific times to come in today or tomorrow. Put the drafts in the CRM's reply box.\n4. Do NOT send. Show me each draft and wait for me to say send, change it or skip.\n5. When you're done, give me a list: customer, vehicle, what you drafted.`+SAFE,
+ texts:()=>profile()+`\n\nJOB: Reply to customers who texted or emailed back.\n1. Open my CRM (${v("crm")||"ask me for the address"}) and find every customer who replied in the last 24 hours and is waiting on us.\n2. Read the whole conversation. If they asked about a vehicle, check my inventory page (${v("site")||"ask me"}) first.\n3. Draft the next reply: short, friendly, sounds like a real person at our store. Answer what they actually asked. Negotiate the visit, never the price: if they can't come today, offer evening or weekend times; if they ask about their trade, say the appraisal takes about 10 minutes in person and offer a time. If they asked for a number we can't give, say a manager will go over numbers in person.\n4. If they said stop or not interested, draft a polite last reply and tell me to mark them do not contact.\n5. Do NOT send. Show me each draft and wait for me to say send, change it or skip.`+SAFE,
+ follow:()=>profile()+`\n\nJOB: Daily follow-up.\n1. Open my CRM (${v("crm")||"ask me for the address"}) and find leads that haven't replied and are due for a follow-up today.\n2. Sequence: Day 1 friendly check-in with two appointment times. Day 3 something new, like a similar vehicle from my inventory page. Day 7 ask if plans changed. Day 14 offer a trade appraisal or test drive. Day 30 last check-in.\n3. Draft each message in the CRM. Skip anyone who asked us to stop and tell me to mark them do not contact.\n4. Do NOT send. Show me each draft and wait for my OK.\n5. Log a note in the CRM for each lead you worked, then give me a list.`+SAFE};
+const LABEL={};
+function launch(t){const q=encodeURIComponent(t);location.href="claude://cowork/new?q="+q}
+function fallback(t){const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(x){}a.remove()}
+document.querySelectorAll("[data-tool]").forEach(b=>{LABEL[b.dataset.tool+b.textContent]=b.textContent;const orig=b.textContent;
+ b.addEventListener("click",()=>{const t=JOBS[b.dataset.tool]();launch(t);b.textContent="Opening the AI app... press Enter there";b.classList.add("done");setTimeout(()=>{b.textContent=orig;b.classList.remove("done")},8000)});
+ const tr=document.createElement("a");tr.href="#";tr.className="trouble";tr.textContent="App didn't open?";tr.addEventListener("click",async e=>{e.preventDefault();const t=JOBS[b.dataset.tool]();try{await navigator.clipboard.writeText(t)}catch(x){fallback(t)}window.open("https://claude.ai/new","_blank");tr.textContent="Copied. Paste it into the chat that just opened, or download the AI app in step "+APPSTEP+"."});
+ b.insertAdjacentElement("afterend",tr);b.insertAdjacentHTML("afterend","<br>")});
+const steps=[...document.querySelectorAll('.step')];let cur=0;try{cur=+localStorage.getItem('uvk_step2')||0}catch(x){}
+function show(i){cur=Math.max(0,Math.min(steps.length-1,i));steps.forEach((s,k)=>s.classList.toggle('on',k===cur));
+ document.getElementById('bar').style.width=(100*cur/(steps.length-1))+'%';
+ document.getElementById('stepTxt').textContent=cur===steps.length-1?'Setup complete':'Step '+(cur+1)+' of '+(steps.length-1);
+ document.getElementById('back').style.visibility=cur?'visible':'hidden';
+ document.getElementById('next').style.display=cur===steps.length-1?'none':'';
+ document.getElementById('next').textContent=cur===steps.length-2?'Submit':'Next';
+ try{localStorage.setItem('uvk_step2',cur)}catch(x){} window.scrollTo(0,0)}
+document.getElementById('next').onclick=()=>show(cur+1);document.getElementById('back').onclick=()=>show(cur-1);
+document.getElementById('restart').onclick=e=>{e.preventDefault();show(0)};
+show(cur);
+</script></body></html>
